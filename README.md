@@ -1,11 +1,11 @@
-# Sintha Physiotherapy — website
+# Borrowdale Dental Surgery
 
-Astro static site with git-based Decap CMS editing, built to replace the previous Wix site.
+A multi-page Next.js website for Borrowdale Dental Surgery in Sam Levy’s Village, Borrowdale, Harare.
 
 ## Local development
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -15,19 +15,31 @@ npm run dev
 npm run build
 ```
 
-Outputs static files to `dist/`.
+## Cloudflare deployment
 
-## Deploying (Netlify)
+The project uses OpenNext for Cloudflare Workers. The generated Worker is configured in `wrangler.jsonc`.
 
-1. Push this repo to GitHub.
-2. In Netlify: **Add new site → Import an existing project → Deploy with GitHub**, pick this repo. Netlify reads `netlify.toml` automatically (build command `npm run build`, publish dir `dist`).
-3. Once the site is live, enable no-code editing for the client:
-   - **Site configuration → Identity → Enable Identity**
-   - Identity → **Registration**: set to "Invite only"
-   - Identity → **Services → Git Gateway**: enable it
-   - Identity → **Invite users**: invite the client's email so they can log in at `/admin`
-4. The client edits content at `https://<your-site>/admin` — no code required. Saved changes commit to this repo and Netlify redeploys automatically.
+For a local deployment:
 
-## Content
+```sh
+npm run build:cloudflare
+npx wrangler deploy
+```
 
-All editable copy lives under `content/` as markdown/YAML, matching the fields exposed in `public/admin/config.yml`. Images uploaded via the CMS land in `public/uploads/`.
+For Cloudflare Workers Builds, use:
+
+- Build command: `npm run build:cloudflare`
+- Deploy command: `npx wrangler deploy`
+
+## Site pages
+
+- `/` — Home
+- `/about` — About the practice
+- `/services` — Dental services
+- `/medical-aid` — Medical aid information
+- `/contact` — Contact and appointments
+- `/privacy-policy` — Website privacy notice
+
+## Content and imagery
+
+Practice contact details, opening hours, medical aid schemes and treatment descriptions are maintained in `components/content.ts`. Approved visual assets are stored in `public/images/`.
