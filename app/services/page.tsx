@@ -68,6 +68,14 @@ export default function ServicesPage() {
         />
         <div className="site-container services-closing__layout">
           <h2>Not sure which appointment you need?</h2>
+          <a
+            className="services-closing__cta"
+            href={practice.whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Contact the practice
+          </a>
         </div>
       </section>
     </div>

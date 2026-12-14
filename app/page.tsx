@@ -4,33 +4,6 @@ import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
 import { practice } from '@/components/content';
 
-const PILLARS = [
-  {
-    number: '1',
-    title: 'Restorative dentistry',
-    description: 'Care to restore comfort, function and confidence. Treatment options include fillings, dentures, crowns and bridges.',
-    image: '/images/restorative-dentistry.jpeg',
-    position: 'center center',
-    alt: 'Restorative dental care in a clinical setting',
-  },
-  {
-    number: '2',
-    title: 'Orthodontics',
-    description: 'Teeth alignment treatment planned around your needs, with time to understand the process and expected next steps.',
-    image: '/images/orthodontics.jpeg',
-    position: 'center 12%',
-    alt: 'Orthodontic consultation between a dentist and patient',
-  },
-  {
-    number: '3',
-    title: 'Preventive and cosmetic care',
-    description: 'Routine check-ups, scale and polish, fluoride treatments and cosmetic options such as tooth whitening.',
-    image: '/images/preventive-care.jpeg',
-    position: 'center 12%',
-    alt: 'Dentist carrying out a routine dental examination',
-  },
-];
-
 const HOME_SERVICES = [
   {
     title: 'Restorative dentistry',
@@ -64,13 +37,6 @@ const HOME_SERVICES = [
   },
 ];
 
-const SNAPSHOT = [
-  'Restorative dentistry',
-  'Orthodontics',
-  'Oral surgery',
-  'Implants and cosmetic dentistry',
-  'Preventive care',
-];
 
 const FAQS = [
   {
@@ -183,53 +149,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="pillars-section">
-        <div className="site-container pillars-section__content">
-          <div className="pillar-grid">
-            {PILLARS.map((pillar) => (
-              <article className="pillar-card" key={pillar.number}>
-                <div className="pillar-card__image">
-                  <Image
-                    src={pillar.image}
-                    alt={pillar.alt}
-                    width={720}
-                    height={500}
-                    sizes="(max-width: 760px) 90vw, 30vw"
-                    style={{ objectPosition: pillar.position }}
-                  />
-                </div>
-                <div className="pillar-card__copy">
-                  <h3>
-                    {pillar.number}. {pillar.title}
-                  </h3>
-                  <p>{pillar.description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      <section className="snapshot-section">
-        <div className="site-container">
-          <div className="snapshot-section__top">
-            <div>
-              <h2>Quick service snapshot</h2>
-            </div>
-            <Link className="site-button site-button--outline" href="/services">
-              View our services
-            </Link>
-          </div>
-          <ul className="snapshot-list">
-            {SNAPSHOT.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       <section className="home-services">
         <div className="site-container">
+          <div className="snapshot-section__top home-services__heading">
+            <h2>Our dental services</h2>
+            <Link className="site-button site-button--outline" href="/services">
+              View all services
+            </Link>
+          </div>
           <div className="home-services__grid">
             {HOME_SERVICES.map((service) => (
               <article className="home-service" key={service.title}>

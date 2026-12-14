@@ -6,7 +6,8 @@ const footerLinks = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Medical Aid", href: "/medical-aid" },
-  { label: "Contact", href: "/contact" }
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy Notice", href: "/privacy-policy" }
 ];
 
 export function SiteFooter() {

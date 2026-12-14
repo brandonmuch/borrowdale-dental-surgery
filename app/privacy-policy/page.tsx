@@ -9,18 +9,18 @@ export default function PrivacyPolicyPage() {
   return (
     <article className="privacy-policy-page min-h-screen px-6 pb-24 pt-32 md:px-10 md:pt-40">
       <div className="mx-auto max-w-3xl">
-        <Link href="/" className="inline-flex items-center text-sm font-semibold text-[#6B4B78] underline underline-offset-4 hover:text-[#30133E]">
+        <Link href="/" className="inline-flex items-center text-sm font-semibold underline underline-offset-4">
           Back to home
         </Link>
 
         <header className="mt-9">
-          <h1 className="text-4xl font-semibold leading-tight tracking-[-0.045em] text-[#30133E] sm:text-5xl md:text-6xl">
+          <h1 className="text-4xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl md:text-6xl">
             Privacy notice
           </h1>
-          <p className="mt-5 text-sm leading-7 text-[#6B4B78]">
+          <p className="mt-5 text-sm leading-7">
             Last updated: 14 December 2026
           </p>
-          <p className="mt-6 text-base leading-8 text-[#45404A]">
+          <p className="mt-6 text-base leading-8">
             This page explains the basic ways information may be shared when you use this
             website or contact Borrowdale Dental Surgery. It is not a substitute for any
             additional privacy information the practice may provide when arranging or receiving
@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="privacy-policy-note mt-12 rounded-2xl p-6 sm:p-8">
-          <p className="text-sm leading-7 text-[#45404A]">
+          <p className="text-sm leading-7">
             Borrowdale Dental Surgery is located at Shop NB3 VOP 1-2, Sam Levy’s Village,
             Borrowdale, Harare, Zimbabwe.
           </p>

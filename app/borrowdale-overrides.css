@@ -551,7 +551,7 @@ main { min-width: 0; }
 .affiliated-card h3,
 .philosophy-section h2,
 .service-pair__content h2,
-.contact-info-card h1,
+.contact-info-card h2,
 .contact-form h2 {
   color: var(--borrowdale-blue-deep) !important;
 }
@@ -1041,7 +1041,7 @@ main { min-width: 0; }
 
 .about-closing { min-height: 58svh; }
 
-/* Services page: photographic treatment cards and a calm green surface. */
+/* Services page: photographic treatment cards on a calm blue surface. */
 .services-section { padding-block: clamp(68px, 8vw, 112px); }
 
 .service-grid {
@@ -1116,6 +1116,33 @@ main { min-width: 0; }
 
 .services-closing { min-height: 58svh; }
 
+.services-closing__layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.services-closing__cta {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #FFFFFF !important;
+  padding: 0 24px;
+  color: var(--borrowdale-blue-deep) !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.services-closing__cta:hover {
+  background: var(--borrowdale-sky-light) !important;
+  transform: translateY(-2px);
+}
+
 /* Medical aid page. */
 .medical-aid-schemes .team-grid {
   grid-template-columns: repeat(4, minmax(0,1fr));
@@ -1185,7 +1212,7 @@ main { min-width: 0; }
   padding: clamp(28px, 4vw, 46px);
 }
 
-.contact-info-card h1 {
+.contact-info-card h2 {
   margin: 0 0 26px;
   color: var(--borrowdale-blue-deep) !important;
   font-size: clamp(28px, 3.3vw, 42px);
@@ -1251,7 +1278,7 @@ main { min-width: 0; }
   min-height: 48px;
   border: 1px solid var(--borrowdale-line) !important;
   border-radius: 12px !important;
-  background: #FFFFFF !important;
+  background: #F1F6F9 !important;
   padding: 12px 14px;
   color: var(--borrowdale-ink) !important;
   font-size: 14px;
@@ -1260,13 +1287,12 @@ main { min-width: 0; }
 .contact-form textarea { min-height: 140px; resize: vertical; }
 
 .contact-form input::placeholder,
-.contact-form textarea::placeholder { color: #738179 !important; }
+.contact-form textarea::placeholder { color: #555555 !important; }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-color: var(--borrowdale-blue-mid) !important;
-  outline: 3px solid rgba(40,96,82,.16);
-  outline-offset: 2px;
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 3px solid rgba(44,117,160,.32);
+  outline-offset: 3px;
 }
 
 .contact-form__submit {

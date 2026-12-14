@@ -42,12 +42,12 @@ export default function ContactPage() {
               target="_blank"
               rel="noreferrer"
             >
-              Open in Google Maps
+              View Sam Levy's Village map
             </a>
           </div>
 
           <div className="contact-info-card">
-            <h1><BlurText text="Borrowdale Dental Surgery" delay={65} /></h1>
+            <h2><BlurText text="Borrowdale Dental Surgery" delay={65} /></h2>
             <p>
               <strong>Address</strong>
               <br />
@@ -91,7 +91,7 @@ export default function ContactPage() {
             <h2><BlurText text="Contact us" delay={65} /></h2>
             <div className="contact-form__fields">
               <label>
-                <span>First name</span>
+                <span>First name *</span>
                 <input
                   type="text"
                   name="First name"
@@ -101,7 +101,7 @@ export default function ContactPage() {
                 />
               </label>
               <label>
-                <span>Last name</span>
+                <span>Last name *</span>
                 <input
                   type="text"
                   name="Last name"
