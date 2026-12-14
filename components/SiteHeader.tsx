@@ -14,6 +14,8 @@ const links = [
   { label: "Contact", href: "/contact" }
 ];
 
+const desktopLinks = links.filter((link) => link.href !== "/");
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -66,6 +68,23 @@ export function SiteHeader() {
           <Link href="/" className="brand-name" aria-label="Borrowdale Dental Surgery home" onClick={closeMenu}>
             Borrowdale Dental Surgery
           </Link>
+
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {desktopLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <a className="header-booking" href={practice.whatsappHref} target="_blank" rel="noreferrer">
+            WhatsApp appointments
+          </a>
+
           <button
             ref={toggleRef}
             className="menu-toggle"
@@ -82,27 +101,30 @@ export function SiteHeader() {
       </header>
 
       {open && (
-        <div className="menu-overlay" id="borrowdale-menu">
+        <div className="menu-overlay is-open" id="borrowdale-menu">
           <button className="menu-backdrop" type="button" onClick={closeMenu} aria-label="Close navigation menu" />
           <section ref={panelRef} className="menu-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
             <div className="menu-visual">
-              <Image src="/images/clinic-environment.jpeg" alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
+              <Image src="/images/clinic-environment.jpeg" alt="" fill sizes="(max-width: 850px) 100vw, 48vw" />
               <div className="menu-visual-shade" />
               <div className="menu-visual-copy">
                 <h2>Care that puts you first.</h2>
-                <p>Borrowdale Dental Surgery</p>
               </div>
             </div>
             <div className="menu-content">
               <div className="menu-topline">
-                <span className="menu-panel-name">Borrowdale Dental Surgery</span>
                 <button className="menu-close" type="button" onClick={closeMenu} aria-label="Close menu">
                   <span>Close</span><i aria-hidden="true" />
                 </button>
               </div>
               <nav className="menu-links" aria-label="Full navigation">
                 {links.map((link) => (
-                  <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} onClick={closeMenu}>
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    onClick={closeMenu}
+                  >
                     {link.label}
                   </Link>
                 ))}
