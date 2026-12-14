@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { openingHours, practice } from "@/components/content";
 import { BookingCTA } from "@/components/BookingCTA";
 
@@ -20,12 +20,8 @@ export default function ContactPage() {
             <a className="button button--outline" href={practice.phoneHref}>Call the practice</a>
           </div>
         </div>
-        <div className="page-hero__image reveal" style={{ minHeight: 400 }}>
-          <div className="map-panel__inner">
-            <h2>Sam Levy's Village</h2>
-            <p>Shop NB3 VOP 1-2, Borrowdale, Harare, Zimbabwe.</p>
-            <a className="button button--white" href={practice.mapHref} target="_blank" rel="noreferrer">View location map</a>
-          </div>
+        <div className="page-hero__image reveal">
+          <Image src="/images/clinic-environment.jpeg" alt="Borrowdale Dental Surgery practice environment" fill priority sizes="(max-width: 820px) 100vw, 52vw" />
         </div>
       </section>
 
