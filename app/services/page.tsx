@@ -14,7 +14,7 @@ export default function ServicesPage() {
       <section className="services-hero">
         <ParallaxImage
           className="services-hero__parallax"
-          src="/images/clinic-environment.jpeg"
+          src="/images/practice-environment.jpeg"
           alt=""
           strength={88}
           objectPosition="center 45%"

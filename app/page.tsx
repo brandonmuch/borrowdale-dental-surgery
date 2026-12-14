@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
-import { practice, services } from '@/components/content';
+import { practice } from '@/components/content';
 
 const PILLARS = [
   {
