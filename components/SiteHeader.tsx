@@ -57,8 +57,8 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a className="header-booking" href={practice.whatsappHref} target="_blank" rel="noreferrer">
-          Book an appointment
+        <a className="button header-booking" href={practice.whatsappHref} target="_blank" rel="noreferrer">
+          WhatsApp appointments
         </a>
 
         <button
@@ -101,7 +101,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <a className="mobile-menu__booking" href={practice.whatsappHref} target="_blank" rel="noreferrer">
-            Book an appointment
+            WhatsApp for appointments and urgent enquiries
           </a>
           <div className="mobile-menu__contact">
             <a href={practice.phoneHref}>{practice.phoneDisplay}</a>

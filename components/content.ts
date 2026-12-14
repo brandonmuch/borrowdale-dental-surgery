@@ -5,7 +5,7 @@ export const practice = {
   phoneDisplay: "(0242) 886340/2/3",
   phoneHref: "tel:+263242886340",
   whatsappDisplay: "+263 712 871 949",
-  whatsappHref: "https://wa.me/263712871949?text=Hello%20Borrowdale%20Dental%20Surgery%2C%20I%20would%20like%20to%20make%20an%20appointment.",
+  whatsappHref: "https://wa.me/263712871949?text=Hello%20Borrowdale%20Dental%20Surgery%2C%20I%20need%20an%20appointment%20or%20urgent%20dental%20assistance.%20Please%20let%20me%20know%20the%20next%20steps.",
   email: "bdsborrowdale@gmail.com",
   mapHref: "https://www.samlevysvillage.com/map/"
 };
