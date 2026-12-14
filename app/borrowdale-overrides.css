@@ -367,3 +367,20 @@ body { background: #101010 !important; }
   .parallax-media__inner, .parallax-media__image,
   .site-button, .site-menu-toggle__lines span { transition: none !important; }
 }
+
+
+/* Keep the requested Manrope family consistent with the original Sintha selectors. */
+body *:not(svg):not(path):not(rect):not(circle):not(line):not(polyline):not(polygon) {
+  font-family: "Manrope", Arial, sans-serif !important;
+}
+
+/* Keep the navigation controls above the full-screen mobile menu panel. */
+@media (max-width: 760px) {
+  .site-header__inner {
+    position: relative;
+    z-index: 1002;
+  }
+  .site-mobile-panel {
+    z-index: 1001;
+  }
+}
