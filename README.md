@@ -1,21 +1,33 @@
-# Borrowdale Dental Surgery
+# Sintha Physiotherapy — website
 
-Next.js website deployed to Cloudflare Workers using OpenNext.
+Astro static site with git-based Decap CMS editing, built to replace the previous Wix site.
 
-## Cloudflare Workers Builds settings
+## Local development
 
-Configure the production build with:
+```sh
+npm install
+npm run dev
+```
 
-- **Build command:** `npm run build`
-- **Deploy command:** `npx wrangler deploy`
+## Build
 
-The package `build` script runs `opennextjs-cloudflare build`, which creates the `.open-next` output required by the deploy step.
+```sh
+npm run build
+```
 
-Do not leave the Cloudflare Build command blank. The deploy command expects the OpenNext build output to exist.
+Outputs static files to `dist/`.
 
-## Local commands
+## Deploying (Netlify)
 
-- `npm run dev` starts the Next.js development server.
-- `npm run build` creates the OpenNext Cloudflare build.
-- `npm run preview` builds and previews the Worker locally.
-- `npm run deploy` builds and deploys using the OpenNext CLI.
+1. Push this repo to GitHub.
+2. In Netlify: **Add new site → Import an existing project → Deploy with GitHub**, pick this repo. Netlify reads `netlify.toml` automatically (build command `npm run build`, publish dir `dist`).
+3. Once the site is live, enable no-code editing for the client:
+   - **Site configuration → Identity → Enable Identity**
+   - Identity → **Registration**: set to "Invite only"
+   - Identity → **Services → Git Gateway**: enable it
+   - Identity → **Invite users**: invite the client's email so they can log in at `/admin`
+4. The client edits content at `https://<your-site>/admin` — no code required. Saved changes commit to this repo and Netlify redeploys automatically.
+
+## Content
+
+All editable copy lives under `content/` as markdown/YAML, matching the fields exposed in `public/admin/config.yml`. Images uploaded via the CMS land in `public/uploads/`.

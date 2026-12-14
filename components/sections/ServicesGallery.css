@@ -1,0 +1,43 @@
+.services-gallery button.services-gallery-arrow {
+  display: grid;
+  width: 48px;
+  max-width: 100%;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(243, 235, 247, 0.55);
+  border-radius: 999px;
+  background: rgba(243, 235, 247, 0.1);
+  box-shadow: none;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  padding: 0;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.services-gallery button.services-gallery-arrow:hover {
+  transform: translateY(-1px);
+  border-color: #DBC1E8;
+  background: rgba(219, 193, 232, 0.22);
+}
+
+.services-gallery button.services-gallery-arrow:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-gallery button.services-gallery-arrow {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .services-gallery button.services-gallery-arrow {
+    width: 42px;
+    height: 42px;
+    font-size: 0;
+  }
+}

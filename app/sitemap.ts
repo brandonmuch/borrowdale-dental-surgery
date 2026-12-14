@@ -1,11 +1,24 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next';
+
+const SITE_URL = 'https://www.sinthaphysiotherapy.co.za';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://borrowdale-dental-surgery.brandonmuchenje01.workers.dev";
-  return ["", "/about", "/services", "/medical-aid", "/contact"].map((route) => ({
-    url: `${base}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: route === "" ? 1 : 0.7
+  const routes = [
+    '',
+    '/about',
+    '/services',
+    '/contact',
+    '/privacy-policy',
+    '/blog',
+    '/blog/renal-metabolic-care',
+    '/blog/strong-at-every-age',
+    '/blog/recognising-rsv',
+    '/blog/strong-women-strong-lungs',
+  ];
+
+  return routes.map(route => ({
+    url: `${SITE_URL}${route}`,
+    changeFrequency: route.startsWith('/blog/') ? 'monthly' : 'weekly',
+    priority: route === '' ? 1 : route === '/services' || route === '/contact' ? 0.9 : 0.7,
   }));
 }

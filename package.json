@@ -1,10 +1,10 @@
 {
-  "name": "borrowdale-dental-surgery",
+  "name": "sintha-physiotherapy",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "opennextjs-cloudflare build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
@@ -12,12 +12,15 @@
     "build:cloudflare": "opennextjs-cloudflare build"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.15.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.1.18",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "clsx": "^2.1.1",
-    "framer-motion": "^11.15.0",
-    "tailwind-merge": "^2.6.0"
+    "tailwind-merge": "^2.6.0",
+    "ogl": "^1.0.11"
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.6.0",

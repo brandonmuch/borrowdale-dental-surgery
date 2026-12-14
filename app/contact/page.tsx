@@ -1,12 +1,6 @@
 import Image from 'next/image';
 import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
-import { openingHours, practice } from '@/components/content';
-
-export const metadata = {
-  title: 'Contact and Appointments',
-  description: 'Contact Borrowdale Dental Surgery at Sam Levy’s Village in Borrowdale, Harare.',
-};
 
 export default function ContactPage() {
   return (
@@ -15,45 +9,41 @@ export default function ContactPage() {
         <div className="site-container contact-details-grid">
           <div className="contact-map">
             <iframe
-              title="Map to Borrowdale Dental Surgery at Sam Levy’s Village"
-              src="https://maps.google.com/maps?q=Sam%20Levy's%20Village%20Borrowdale%20Harare%20Zimbabwe&output=embed"
+              title="Map to Sintha Physiotherapy at Life Fourways Hospital"
+              src="https://maps.google.com/maps?q=Life%20Fourways%20Hospital%20Suite%20C28B%20Fourways%20Johannesburg%20South%20Africa&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
             <a
               className="contact-map__link"
-              href={practice.mapHref}
+              href="https://www.google.com/maps/search/?api=1&query=Life+Fourways+Hospital+Suite+C28B+Fourways+Johannesburg+South+Africa"
               target="_blank"
               rel="noreferrer"
             >
-              Open Sam Levy’s Village map
+              Open in Google Maps
             </a>
           </div>
-
           <div className="contact-info-card">
-            <h1><BlurText text="Borrowdale Dental Surgery" delay={65} /></h1>
+            <h1><BlurText text="Sintha Physiotherapy" delay={65} /></h1>
             <p>
-              <strong>Address</strong><br />
-              {practice.address}
+              <strong>Address</strong>
+              <br />
+              Life Fourways Hospital, Suite C28B
+              <br />
+              Corner Cedar Avenue &amp; Cedar Road, Fourways
             </p>
             <p>
-              <strong>Telephone</strong><br />
-              <a href={practice.phoneHref}>{practice.phoneDisplay}</a>
+              <strong>Phone</strong>
+              <br />
+              <a href="tel:+27670721908">067 072 1908</a>
             </p>
-            <p>
-              <strong>WhatsApp</strong><br />
-              <a href={practice.whatsappHref} target="_blank" rel="noreferrer">{practice.whatsappDisplay}</a>
-            </p>
-            <p>
-              <strong>Email</strong><br />
-              <a href={'mailto:' + practice.email}>{practice.email}</a>
-            </p>
+            <p>All sessions are by appointment. Walk-ins are welcome, subject to availability.</p>
+            <p>Bookings via our contact form, WhatsApp, or phone call to schedule.</p>
             <div className="contact-info-card__hours">
-              <strong>Opening hours</strong>
-              {openingHours.map((item) => (
-                <span key={item.day}>{item.day}: {item.hours}</span>
-              ))}
+              <strong>Hours</strong>
+              <span>Monday – Sunday</span>
+              <span>Closed Wednesday afternoons after 12:00</span>
             </div>
           </div>
         </div>
@@ -61,27 +51,43 @@ export default function ContactPage() {
 
       <section className="contact-form-section">
         <div className="site-container contact-form-grid">
-          <div className="contact-form">
-            <h2><BlurText text="Appointments and enquiries" delay={65} /></h2>
-            <p>Appointments are recommended so the team can give your visit the time and attention it deserves.</p>
-            <p>For urgent dental assistance, contact the practice directly. The team can advise on the next available steps.</p>
-            <div className="contact-form__actions">
-              <a className="site-button" href={practice.whatsappHref} target="_blank" rel="noreferrer">
-                WhatsApp the practice
-              </a>
-              <a className="site-button site-button--outline" href={practice.phoneHref}>
-                Call the practice
-              </a>
+          <form
+            className="contact-form"
+            action="mailto:info@sinthaphysiotherapy.co.za"
+            method="post"
+            encType="text/plain"
+          >
+            <h2><BlurText text="Contact us" delay={65} /></h2>
+            <div className="contact-form__fields">
+              <label>
+                <span>First name</span>
+                <input type="text" name="First name" placeholder="First name" autoComplete="given-name" required />
+              </label>
+              <label>
+                <span>Last name</span>
+                <input type="text" name="Last name" placeholder="Last name" autoComplete="family-name" required />
+              </label>
+              <label className="contact-form__label--full">
+                <span>Email *</span>
+                <input type="email" name="Email" placeholder="Email" autoComplete="email" required />
+              </label>
+              <label className="contact-form__label--full">
+                <span>Message *</span>
+                <textarea name="Message" placeholder="Message" rows={5} required />
+              </label>
             </div>
-          </div>
+            <button className="site-button contact-form__submit" type="submit">
+              Submit
+            </button>
+          </form>
 
           <div className="contact-image">
             <div className="contact-image__portrait">
               <Image
-                src="/images/clinic-environment.jpeg"
-                alt="Interior and patient environment at Borrowdale Dental Surgery"
-                width={900}
-                height={1100}
+                src="/images/Confident%2520Portrait.jpeg"
+                alt="A confident healthcare professional"
+                width={720}
+                height={920}
                 sizes="(max-width: 760px) 85vw, 36vw"
               />
             </div>
@@ -89,10 +95,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="contact-location-band" aria-label="Borrowdale Dental Surgery at Sam Levy’s Village">
+      <section className="contact-location-band" aria-label="Sintha Physiotherapy">
         <ParallaxImage
           className="contact-location-band__parallax"
-          src="/images/practice-environment.jpeg"
+          src="/images/224639_bfef82a022b94247bd1bc81fcd55f488~mv2.jpeg"
           alt=""
           strength={76}
           objectPosition="center"
