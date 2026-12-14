@@ -3,17 +3,15 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { practice } from '@/components/content';
 
 const LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'About', href: '/about' },
+  { label: 'Medical Aid', href: '/medical-aid' },
   { label: 'Contact', href: '/contact' },
-  { label: 'Blog', href: '/blog' },
 ];
-
-const BOOKING_LINK =
-  'https://wa.me/27670721908?text=Hello%20Sintha%20Physiotherapy%2C%20I%20would%20like%20to%20book%20an%20assessment.';
 
 export function Nav() {
   const pathname = usePathname();
@@ -43,8 +41,8 @@ export function Nav() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link href="/" className="site-header__logo" aria-label="Sintha Physiotherapy home">
-          <img src="/images/logo-long-dark.svg" alt="Sintha Physiotherapy" />
+        <Link href="/" className="site-header__logo" aria-label="Borrowdale Dental Surgery home">
+          Borrowdale Dental Surgery
         </Link>
 
         <nav className="site-nav" aria-label="Main navigation">
@@ -59,8 +57,8 @@ export function Nav() {
           ))}
         </nav>
 
-        <a className="site-header__booking" href={BOOKING_LINK} target="_blank" rel="noreferrer">
-          Book an Assessment
+        <a className="site-header__booking" href={practice.whatsappHref} target="_blank" rel="noreferrer">
+          Book an appointment
         </a>
 
         <button
@@ -90,8 +88,8 @@ export function Nav() {
               {item.label}
             </Link>
           ))}
-          <a className="site-mobile-panel__booking" href={BOOKING_LINK} target="_blank" rel="noreferrer">
-            Book an Assessment
+          <a className="site-mobile-panel__booking" href={practice.whatsappHref} target="_blank" rel="noreferrer">
+            Book an appointment
           </a>
         </nav>
       )}

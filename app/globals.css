@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,6 +11,7 @@ html {
 body {
   background-color: #FFFFFF;
   color: #29262D;
+  font-family: var(--font-open-sans), Arial, sans-serif;
 }
 
 h1,
@@ -98,6 +101,7 @@ input[type="button"]:disabled {
 }
 
 :root {
+  --font-open-sans: 'Manrope';
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }

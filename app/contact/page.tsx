@@ -1,6 +1,12 @@
 import Image from 'next/image';
 import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
+import { openingHours, practice } from '@/components/content';
+
+export const metadata = {
+  title: 'Contact and Appointments',
+  description: 'Contact Borrowdale Dental Surgery at Sam Levy’s Village in Borrowdale, Harare.',
+};
 
 export default function ContactPage() {
   return (
@@ -9,41 +15,51 @@ export default function ContactPage() {
         <div className="site-container contact-details-grid">
           <div className="contact-map">
             <iframe
-              title="Map to Sintha Physiotherapy at Life Fourways Hospital"
-              src="https://maps.google.com/maps?q=Life%20Fourways%20Hospital%20Suite%20C28B%20Fourways%20Johannesburg%20South%20Africa&output=embed"
+              title="Map to Borrowdale Dental Surgery at Sam Levy’s Village"
+              src="https://maps.google.com/maps?q=Sam%20Levy's%20Village%20Borrowdale%20Harare%20Zimbabwe&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
             <a
               className="contact-map__link"
-              href="https://www.google.com/maps/search/?api=1&query=Life+Fourways+Hospital+Suite+C28B+Fourways+Johannesburg+South+Africa"
+              href={practice.mapHref}
               target="_blank"
               rel="noreferrer"
             >
               Open in Google Maps
             </a>
           </div>
+
           <div className="contact-info-card">
-            <h1><BlurText text="Sintha Physiotherapy" delay={65} /></h1>
+            <h1><BlurText text="Borrowdale Dental Surgery" delay={65} /></h1>
             <p>
               <strong>Address</strong>
               <br />
-              Life Fourways Hospital, Suite C28B
-              <br />
-              Corner Cedar Avenue &amp; Cedar Road, Fourways
+              {practice.address}
             </p>
             <p>
-              <strong>Phone</strong>
+              <strong>Telephone</strong>
               <br />
-              <a href="tel:+27670721908">067 072 1908</a>
+              <a href={practice.phoneHref}>{practice.phoneDisplay}</a>
             </p>
-            <p>All sessions are by appointment. Walk-ins are welcome, subject to availability.</p>
-            <p>Bookings via our contact form, WhatsApp, or phone call to schedule.</p>
+            <p>
+              <strong>WhatsApp</strong>
+              <br />
+              <a href={practice.whatsappHref} target="_blank" rel="noreferrer">
+                {practice.whatsappDisplay}
+              </a>
+            </p>
+            <p>
+              <strong>Email</strong>
+              <br />
+              <a href={'mailto:' + practice.email}>{practice.email}</a>
+            </p>
             <div className="contact-info-card__hours">
-              <strong>Hours</strong>
-              <span>Monday – Sunday</span>
-              <span>Closed Wednesday afternoons after 12:00</span>
+              <strong>Opening hours</strong>
+              {openingHours.map((item) => (
+                <span key={item.day}>{item.day}: {item.hours}</span>
+              ))}
             </div>
           </div>
         </div>
@@ -53,7 +69,7 @@ export default function ContactPage() {
         <div className="site-container contact-form-grid">
           <form
             className="contact-form"
-            action="mailto:info@sinthaphysiotherapy.co.za"
+            action={'mailto:' + practice.email}
             method="post"
             encType="text/plain"
           >
@@ -61,15 +77,33 @@ export default function ContactPage() {
             <div className="contact-form__fields">
               <label>
                 <span>First name</span>
-                <input type="text" name="First name" placeholder="First name" autoComplete="given-name" required />
+                <input
+                  type="text"
+                  name="First name"
+                  placeholder="First name"
+                  autoComplete="given-name"
+                  required
+                />
               </label>
               <label>
                 <span>Last name</span>
-                <input type="text" name="Last name" placeholder="Last name" autoComplete="family-name" required />
+                <input
+                  type="text"
+                  name="Last name"
+                  placeholder="Last name"
+                  autoComplete="family-name"
+                  required
+                />
               </label>
               <label className="contact-form__label--full">
                 <span>Email *</span>
-                <input type="email" name="Email" placeholder="Email" autoComplete="email" required />
+                <input
+                  type="email"
+                  name="Email"
+                  placeholder="Email"
+                  autoComplete="email"
+                  required
+                />
               </label>
               <label className="contact-form__label--full">
                 <span>Message *</span>
@@ -84,8 +118,8 @@ export default function ContactPage() {
           <div className="contact-image">
             <div className="contact-image__portrait">
               <Image
-                src="/images/Confident%2520Portrait.jpeg"
-                alt="A confident healthcare professional"
+                src="/images/patient-experience.jpeg"
+                alt="Patient speaking with a dental professional during a visit"
                 width={720}
                 height={920}
                 sizes="(max-width: 760px) 85vw, 36vw"
@@ -95,10 +129,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="contact-location-band" aria-label="Sintha Physiotherapy">
+      <section className="contact-location-band" aria-label="Borrowdale Dental Surgery">
         <ParallaxImage
           className="contact-location-band__parallax"
-          src="/images/224639_bfef82a022b94247bd1bc81fcd55f488~mv2.jpeg"
+          src="/images/practice-environment.jpeg"
           alt=""
           strength={76}
           objectPosition="center"
