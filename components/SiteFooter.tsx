@@ -12,7 +12,7 @@ const footerLinks = [
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="container footer-main">
+      <div className="site-container footer-main">
         <div className="footer-brand">
           <Link href="/" className="footer-name">Borrowdale Dental Surgery</Link>
           <p>Personalised family dental care in the heart of Borrowdale.</p>
@@ -36,7 +36,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="container footer-bottom">
+      <div className="site-container footer-bottom">
         <p>© {new Date().getFullYear()} Borrowdale Dental Surgery. All rights reserved.</p>
         <nav aria-label="Footer navigation">
           {footerLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
