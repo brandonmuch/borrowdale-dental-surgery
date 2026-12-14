@@ -1,80 +1,82 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { medicalAids, practice } from "@/components/content";
-import { BookingCTA } from "@/components/BookingCTA";
+import Link from 'next/link';
+import { BlurText } from '@/components/ui/BlurText';
+import { ParallaxImage } from '@/components/ui/ParallaxImage';
+import { medicalAids, practice } from '@/components/content';
 
-export const metadata: Metadata = {
-  title: "Medical Aid",
-  description: "Medical aid scheme information and authorisation guidance for Borrowdale Dental Surgery."
+export const metadata = {
+  title: 'Medical Aid',
+  description: 'Medical aid scheme information and authorisation guidance for Borrowdale Dental Surgery.',
 };
 
 export default function MedicalAidPage() {
   return (
-    <>
-      <section className="page-hero-bleed page-hero-bleed--aid">
-        <Image className="page-hero-bleed__image" src="/images/orthodontics.jpeg" alt="Dental clinician discussing treatment options with a patient" fill priority sizes="100vw" />
-        <div className="page-hero-bleed__shade" />
-        <div className="container--wide page-hero-bleed__content">
-          <h1>Understand your cover before treatment.</h1>
-          <p>We work with a range of medical aid schemes and can help you understand what information may be needed before your appointment.</p>
-          <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">Ask a medical aid question</a>
-        </div>
-        <div className="page-hero-bleed__bottom"><span>Medical aid information</span><span>Borrowdale Dental Surgery</span></div>
-      </section>
-
-      <section className="aid-intro section section--dark">
-        <div className="container--wide aid-intro__grid">
-          <div className="aid-intro__copy reveal">
-            <h2>Clarity before your appointment.</h2>
-            <p>We accept a range of medical aid schemes. Having your membership details and any required authorisation ready can help the team guide you before your visit.</p>
+    <div className="medical-aid-page">
+      <section className="home-hero home-hero--original">
+        <ParallaxImage className="home-hero__background" src="/images/dental-consultation.jpeg" alt="" priority strength={82} objectPosition="center 42%" />
+        <div className="home-hero__overlay" aria-hidden="true" />
+        <div className="site-container home-hero__layout">
+          <div className="home-hero__copy">
+            <h1><BlurText text="Understand your cover before treatment." delay={70} /></h1>
+            <h2>Clear medical aid information to help you prepare for your visit.</h2>
+            <p className="home-hero__tagline">Contact the practice with your scheme and membership details before treatment.</p>
+            <div className="home-hero__actions">
+              <a className="site-button" href={practice.whatsappHref} target="_blank" rel="noreferrer">Ask a medical aid question</a>
+            </div>
           </div>
-          <aside className="aid-note reveal">
-            <h3>Routine procedures</h3>
-            <p>For routine procedures authorised in advance, no shortfalls are expected.</p>
-          </aside>
         </div>
       </section>
 
-      <section className="aid-scheme-section section section--blue">
-        <div className="container--wide">
-          <div className="section-heading reveal">
+      <section className="home-intro">
+        <div className="site-container home-intro__layout">
+          <div className="home-intro__copy">
+            <h2>Clarity before your appointment.</h2>
+            <p>The practice works with a range of medical aid schemes. Having your membership details and any required authorisation ready can help the team guide you before your visit.</p>
+            <p>Coverage depends on your scheme, plan rules, available benefits and the treatment being provided. We recommend confirming your benefits and any authorisation requirements with your medical aid provider before treatment.</p>
+          </div>
+          <div className="intro-collage" aria-label="Preparing for dental treatment">
+            <div className="intro-collage__large">
+              <ParallaxImage className="medical-aid-collage-image" src="/images/practice-team.jpeg" alt="Practice team" strength={38} />
+            </div>
+            <div className="intro-collage__small">
+              <ParallaxImage className="medical-aid-collage-image" src="/images/patient-experience.jpeg" alt="Patient experience" strength={24} />
+            </div>
+            <div className="intro-collage__small">
+              <ParallaxImage className="medical-aid-collage-image" src="/images/clinical-detail.jpeg" alt="Clinical detail" strength={24} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="team-section medical-aid-schemes">
+        <div className="site-container site-container--wide">
+          <div className="pillars-section__heading">
             <h2>Medical aid schemes.</h2>
             <p>Our practice works with the following schemes.</p>
           </div>
-          <div className="aid-scheme-grid">
-            {medicalAids.map((scheme) => <div className="aid-scheme-tile reveal" key={scheme}>{scheme}</div>)}
+          <div className="team-grid">
+            {medicalAids.map((scheme) => (
+              <article className="team-card medical-aid-scheme" key={scheme}>
+                <div className="team-card__copy"><h2>{scheme}</h2></div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="aid-guidance section section--dark">
-        <div className="container--wide aid-guidance__grid">
-          <div className="aid-guidance__copy reveal">
-            <h2>Some treatments may have a shortfall.</h2>
-            <p>Less common treatments, including orthodontics, dentures, crowns and bridges, may attract a minimal shortfall. Coverage depends on your scheme, plan rules, available benefits and the treatment being provided.</p>
-            <p>We recommend confirming your benefits and any authorisation requirements with your medical aid scheme before treatment.</p>
-            <Link className="text-link" href="/contact">Contact the practice</Link>
-          </div>
-          <div className="aid-guidance__visual reveal">
-            <Image src="/images/restorative-dentistry.jpeg" alt="Restorative dentistry treatment in a clinical setting" fill sizes="(max-width: 820px) 100vw, 50vw" />
-          </div>
+      <section className="philosophy-section medical-aid-guidance">
+        <div className="site-container philosophy-section__layout">
+          <h2>Some treatments may have a shortfall.</h2>
+          <p>For routine procedures authorised in advance, no shortfalls are expected. Less common treatments, including orthodontics, dentures, crowns and bridges, may attract a minimal shortfall. This depends on your scheme, plan rules, available benefits and the treatment being provided.</p>
+          <p>Before treatment, confirm your available benefits and any authorisation requirements directly with your medical aid scheme.</p>
         </div>
       </section>
 
-      <section className="aid-contact section section--blue">
-        <div className="container--wide aid-contact__panel reveal">
-          <div>
-            <h2>Need help preparing for your visit?</h2>
-            <p>Have your medical aid scheme and membership details available when you contact the practice. The team can help explain what information may be needed.</p>
-          </div>
-          <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">Contact on WhatsApp</a>
+      <section className="blog-invite">
+        <div className="site-container blog-invite__layout">
+          <div><h2>Need help preparing for your visit?</h2><p>Have your scheme and membership details ready when you contact the practice.</p></div>
+          <Link className="site-button" href="/contact">Contact the practice</Link>
         </div>
       </section>
-
-      <section className="section section--dark">
-        <div className="container--wide"><BookingCTA title="Let's help you plan your visit." copy="Get in touch with your medical aid enquiry or to arrange an appointment." /></div>
-      </section>
-    </>
+    </div>
   );
 }
