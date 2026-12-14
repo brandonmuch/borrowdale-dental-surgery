@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { openingHours, practice } from "@/components/content";
-import { BookingCTA } from "@/components/BookingCTA";
 
 export const metadata: Metadata = {
   title: "Contact and Appointments",
@@ -11,56 +10,75 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="page-hero-bleed">
-        <Image className="page-hero-bleed__image" src="/images/clinic-environment.jpeg" alt="Borrowdale Dental Surgery practice environment" fill priority sizes="100vw" />
+      <section className="page-hero-bleed page-hero-bleed--contact">
+        <Image className="page-hero-bleed__image" src="/images/clinic-environment.jpeg" alt="Interior of Borrowdale Dental Surgery" fill priority sizes="100vw" />
         <div className="page-hero-bleed__shade" />
-        <div className="container page-hero-bleed__content">
-          <h1>We are here when you need us.</h1>
-          <p>Visit us at Sam Levy's Village in Borrowdale. Appointments are recommended so we can give your visit the time and attention it deserves. For emergencies, contact the practice by WhatsApp.</p>
+        <div className="container--wide page-hero-bleed__content">
+          <h1>Let's get your visit underway.</h1>
+          <p>Find us at Sam Levy's Village in Borrowdale. For appointments or urgent dental assistance, the quickest way to reach the practice is WhatsApp.</p>
           <div className="hero-actions">
-            <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">WhatsApp for appointments</a>
+            <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">WhatsApp the practice</a>
             <a className="button button--outline" href={practice.phoneHref}>Call the practice</a>
           </div>
         </div>
+        <div className="page-hero-bleed__bottom"><span>Sam Levy's Village</span><span>Borrowdale, Harare, Zimbabwe</span></div>
       </section>
 
-      <section className="section section--blue">
-        <div className="container contact-grid">
-          <div className="contact-card reveal">
-            <h2>Contact details</h2>
-            <div className="contact-list">
-              <div>
-                <h3>Practice address</h3>
-                <p>{practice.address}</p>
-                <a href={practice.mapHref} target="_blank" rel="noreferrer">View Sam Levy's Village map</a>
-              </div>
-              <div>
-                <h3>Telephone</h3>
-                <p><a href={practice.phoneHref}>{practice.phoneDisplay}</a></p>
-              </div>
-              <div>
-                <h3>Emergency and appointments WhatsApp</h3>
-                <p><a href={practice.whatsappHref} target="_blank" rel="noreferrer">{practice.whatsappDisplay}</a></p>
-              </div>
-              <div>
-                <h3>Email</h3>
-                <p><a href={`mailto:${practice.email}`}>{practice.email}</a></p>
-              </div>
-            </div>
+      <section className="contact-main section section--dark">
+        <div className="container--wide">
+          <div className="contact-main__heading reveal">
+            <h2>Everything you need before you arrive.</h2>
+            <p>Reach the team, check opening hours and find the practice inside Sam Levy's Village.</p>
           </div>
-          <div className="contact-card reveal">
-            <h2>Trading hours</h2>
-            <ul className="hours-list">
-              {openingHours.map((item) => <li key={item.day}><span>{item.day}</span><span>{item.hours}</span></li>)}
-            </ul>
-            <p className="contact-note">Appointments are recommended, except in emergencies. Please contact the practice if you need assistance arranging a visit.</p>
-            <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">Message the practice</a>
+          <div className="contact-main__grid">
+            <article className="contact-detail-panel reveal">
+              <div className="contact-detail-panel__top">
+                <h3>Contact details</h3>
+                <a href={practice.mapHref} target="_blank" rel="noreferrer">View village map</a>
+              </div>
+              <div className="contact-detail">
+                <span>Visit us</span>
+                <p>{practice.address}</p>
+              </div>
+              <div className="contact-detail">
+                <span>Telephone</span>
+                <a href={practice.phoneHref}>{practice.phoneDisplay}</a>
+              </div>
+              <div className="contact-detail">
+                <span>WhatsApp</span>
+                <a href={practice.whatsappHref} target="_blank" rel="noreferrer">{practice.whatsappDisplay}</a>
+              </div>
+              <div className="contact-detail">
+                <span>Email</span>
+                <a href={\`mailto:\${practice.email}\`}>{practice.email}</a>
+              </div>
+            </article>
+
+            <article className="contact-hours-panel reveal">
+              <h3>Opening hours</h3>
+              <ul className="contact-hours-list">
+                {openingHours.map((item) => <li key={item.day}><span>{item.day}</span><strong>{item.hours}</strong></li>)}
+              </ul>
+              <div className="contact-hours-panel__note">
+                <p>Appointments are recommended so we can give your visit the time and attention it deserves. For emergencies, please contact the practice directly.</p>
+              </div>
+              <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">Arrange an appointment</a>
+            </article>
           </div>
         </div>
       </section>
 
-      <section className="section section--dark">
-        <div className="container"><BookingCTA title="Plan your visit to Borrowdale Dental Surgery." copy="Located at Sam Levy's Village, with coffee shops, restaurants and supermarkets nearby." /></div>
+      <section className="contact-location section section--blue">
+        <div className="container--wide contact-location__grid">
+          <div className="contact-location__visual reveal">
+            <Image src="/images/clinic-environment.jpeg" alt="Welcoming interior at Borrowdale Dental Surgery" fill sizes="(max-width: 820px) 100vw, 52vw" />
+          </div>
+          <div className="contact-location__copy reveal">
+            <h2>Find us at Sam Levy's Village.</h2>
+            <p>Borrowdale Dental Surgery is located at Shop NB3 VOP 1-2, Sam Levy's Village, Borrowdale, Harare.</p>
+            <a className="button" href={practice.mapHref} target="_blank" rel="noreferrer">Open the village map</a>
+          </div>
+        </div>
       </section>
     </>
   );
