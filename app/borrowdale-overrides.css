@@ -593,15 +593,21 @@ main { min-width: 0; }
 
 .home-intro__copy h2 {
   max-width: 620px;
+  margin-bottom: 28px;
   font-size: clamp(30px, 4.3vw, 54px);
-  line-height: 1.08;
+  line-height: 1.18;
   letter-spacing: -.055em;
 }
 
 .home-intro__copy p {
   max-width: 620px;
-  font-size: 15px;
-  line-height: 1.8;
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+.home-intro__copy p:last-of-type {
+  margin-bottom: 28px;
 }
 
 .intro-collage {
