@@ -160,9 +160,9 @@ main { min-width: 0; }
   min-height: 46px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--borrowdale-sky) !important;
+  border: 1px solid #FFFFFF !important;
   border-radius: 999px !important;
-  background: var(--borrowdale-sky) !important;
+  background: #FFFFFF !important;
   padding: 0 20px;
   color: var(--borrowdale-blue-deep) !important;
   font-size: 12px;
@@ -177,8 +177,8 @@ main { min-width: 0; }
 .header-booking:hover,
 .menu-cta:hover,
 .footer-booking:hover {
-  border-color: #C6D9CD !important;
-  background: #C6D9CD !important;
+  border-color: #EAF4F9 !important;
+  background: #EAF4F9 !important;
   color: var(--borrowdale-blue-deep) !important;
 }
 
@@ -842,8 +842,8 @@ main { min-width: 0; }
 
 .home-cta .site-button,
 .medical-aid-guidance .site-button {
-  border-color: var(--borrowdale-sky) !important;
-  background: var(--borrowdale-sky) !important;
+  border-color: #FFFFFF !important;
+  background: #FFFFFF !important;
   color: var(--borrowdale-blue-deep) !important;
 }
 
@@ -1333,8 +1333,8 @@ main { min-width: 0; }
 
 .footer-booking {
   min-height: 44px;
-  background: var(--borrowdale-sky) !important;
-  border-color: var(--borrowdale-sky) !important;
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
   color: var(--borrowdale-blue-deep) !important;
 }
 
