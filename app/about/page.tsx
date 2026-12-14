@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
 import { practice } from '@/components/content';
@@ -50,9 +51,44 @@ export default function AboutPage() {
   return (
     <div className="about-page">
       <section className="about-hero">
+        <ParallaxImage
+          className="about-hero__background"
+          src="/images/about-practice.jpeg"
+          alt=""
+          strength={84}
+          objectPosition="center 42%"
+        />
+        <div className="about-hero__shade" aria-hidden="true" />
         <div className="site-container about-hero__inner">
-          <h1><BlurText text="About Us" delay={70} /></h1>
-          <p>Dental care shaped around listening, clarity and patient safety.</p>
+          <h1><BlurText text="About Borrowdale Dental Surgery" delay={70} /></h1>
+          <p>Dental care shaped around listening, clear conversations and patient safety.</p>
+        </div>
+      </section>
+
+      <section className="about-intro-section">
+        <div className="site-container about-intro-section__layout">
+          <div className="about-intro-section__image">
+            <Image
+              src="/images/practice-team.jpeg"
+              alt="Dental team at Borrowdale Dental Surgery"
+              fill
+              sizes="(max-width: 760px) 90vw, 45vw"
+            />
+          </div>
+          <div className="about-intro-section__copy">
+            <h2>Good dental care starts with being heard.</h2>
+            <p>
+              We make room for your questions, explain the care options available and help you
+              understand what each next step involves.
+            </p>
+            <p>
+              Whether you are visiting for a routine check-up or discussing a more involved
+              treatment plan, our focus is on care that feels considered and clear.
+            </p>
+            <a className="site-button" href={practice.whatsappHref} target="_blank" rel="noreferrer">
+              Contact the practice
+            </a>
+          </div>
         </div>
       </section>
 
@@ -116,9 +152,9 @@ export default function AboutPage() {
       <section className="about-closing">
         <ParallaxImage
           className="about-closing__parallax"
-          src="/images/about-practice.jpeg"
+          src="/images/clinic-environment.jpeg"
           alt=""
-          strength={82}
+          strength={78}
           objectPosition="center 45%"
         />
         <div className="site-container">

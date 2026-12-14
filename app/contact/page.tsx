@@ -11,6 +11,21 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <div className="contact-page">
+      <section className="contact-hero">
+        <ParallaxImage
+          className="contact-hero__background"
+          src="/images/practice-environment.jpeg"
+          alt=""
+          strength={82}
+          objectPosition="center 46%"
+        />
+        <div className="contact-hero__shade" aria-hidden="true" />
+        <div className="site-container contact-hero__inner">
+          <h1><BlurText text="Contact the practice" delay={70} /></h1>
+          <p>Find us at Sam Levy’s Village in Borrowdale, Harare.</p>
+        </div>
+      </section>
+
       <section className="contact-details-section">
         <div className="site-container contact-details-grid">
           <div className="contact-map">
@@ -132,7 +147,7 @@ export default function ContactPage() {
       <section className="contact-location-band" aria-label="Borrowdale Dental Surgery">
         <ParallaxImage
           className="contact-location-band__parallax"
-          src="/images/practice-environment.jpeg"
+          src="/images/clinic-environment.jpeg"
           alt=""
           strength={76}
           objectPosition="center"

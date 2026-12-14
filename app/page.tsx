@@ -35,34 +35,32 @@ const HOME_SERVICES = [
   {
     title: 'Restorative dentistry',
     description: 'Fillings, dentures, crowns and bridges to help restore comfort and function.',
+    image: '/images/restorative-dentistry.jpeg',
+    alt: 'Restorative dental care in a clinical setting',
   },
   {
     title: 'Orthodontics',
     description: 'Teeth alignment options and treatment planning.',
+    image: '/images/orthodontics.jpeg',
+    alt: 'Orthodontic consultation between a dentist and patient',
   },
   {
     title: 'Oral surgery',
     description: 'Extractions, wisdom tooth removal and root canal treatment.',
+    image: '/images/oral-surgery.jpeg',
+    alt: 'Dental professional preparing for an oral procedure',
   },
   {
-    title: 'Dental implants',
-    description: 'Implant options discussed as part of your treatment plan.',
+    title: 'Implants and cosmetic dentistry',
+    description: 'Implant options, whitening and cosmetic treatments discussed around your needs.',
+    image: '/images/cosmetic-dentistry.jpeg',
+    alt: 'Cosmetic dental consultation using a tooth shade guide',
   },
   {
-    title: 'Tooth whitening',
-    description: 'Cosmetic care options to help brighten your smile.',
-  },
-  {
-    title: 'Fluoride treatments',
-    description: 'Preventive support as part of your dental care.',
-  },
-  {
-    title: 'Scale and polish',
-    description: 'Professional cleaning to support everyday oral health.',
-  },
-  {
-    title: 'Routine check-ups',
-    description: 'Regular visits to help identify concerns early.',
+    title: 'Preventive care',
+    description: 'Routine check-ups, fluoride treatments, scale and polish.',
+    image: '/images/preventive-care.jpeg',
+    alt: 'Dentist carrying out a routine dental examination',
   },
 ];
 
@@ -235,8 +233,18 @@ export default function HomePage() {
           <div className="home-services__grid">
             {HOME_SERVICES.map((service) => (
               <article className="home-service" key={service.title}>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
+                <div className="home-service__image">
+                  <Image
+                    src={service.image}
+                    alt={service.alt}
+                    fill
+                    sizes="(max-width: 680px) 88vw, (max-width: 1050px) 44vw, 24vw"
+                  />
+                </div>
+                <div className="home-service__copy">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
               </article>
             ))}
           </div>

@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <article className="min-h-screen bg-white px-6 pb-24 pt-32 text-[#29262D] md:px-10 md:pt-40">
+    <article className="privacy-policy-page min-h-screen px-6 pb-24 pt-32 md:px-10 md:pt-40">
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="inline-flex items-center text-sm font-semibold text-[#6B4B78] underline underline-offset-4 hover:text-[#30133E]">
           Back to home
@@ -80,7 +80,7 @@ export default function PrivacyPolicyPage() {
           </section>
         </div>
 
-        <div className="mt-12 rounded-2xl bg-[#F3EBF7] p-6 sm:p-8">
+        <div className="privacy-policy-note mt-12 rounded-2xl p-6 sm:p-8">
           <p className="text-sm leading-7 text-[#45404A]">
             Borrowdale Dental Surgery is located at Shop NB3 VOP 1-2, Sam Levy’s Village,
             Borrowdale, Harare, Zimbabwe.

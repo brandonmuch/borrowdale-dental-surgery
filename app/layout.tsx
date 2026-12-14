@@ -3,8 +3,9 @@ import './globals.css';
 import './original-site.css';
 import './original-site-structure.css';
 import './refinements.css';
-import { Nav } from '@/components/layout/Nav';
-import { Footer } from '@/components/layout/Footer';
+import './borrowdale-overrides.css';
+import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
 import { BreathingMotion } from '@/components/ui/BreathingMotion';
 
 export const metadata: Metadata = {
@@ -39,11 +40,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <Nav />
+        <SiteHeader />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
-        <Footer />
+        <SiteFooter />
       </body>
     </html>
   );
