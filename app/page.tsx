@@ -7,18 +7,18 @@ import { BookingCTA } from "@/components/BookingCTA";
 export default function HomePage() {
   return (
     <>
-      <section className="container hero">
-        <div className="hero-copy reveal">
+      <section className="home-hero">
+        <Image className="home-hero__image" src="/images/home-hero.jpeg" alt="Dental clinician consulting with a patient" fill priority sizes="100vw" />
+        <div className="home-hero__shade" />
+        <div className="container home-hero__content">
           <h1>Care for your smile. Care for you.</h1>
           <p>Personalised family dental care in the heart of Borrowdale. We take the time to understand your needs and make every visit feel considered, comfortable and clear.</p>
           <div className="hero-actions">
             <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">Book an appointment</a>
-            <Link className="button button--outline" href="/services">Explore our services</Link>
+            <Link className="text-link text-link--light" href="/services">Explore our services</Link>
           </div>
         </div>
-        <div className="hero-image reveal">
-          <Image src="/images/home-hero.jpeg" alt="Dental clinician consulting with a patient" fill priority sizes="(max-width: 820px) 100vw, 54vw" />
-        </div>
+        <div className="home-hero__base-shade" />
       </section>
 
       <section className="trust-strip" aria-label="Practice highlights">
@@ -29,7 +29,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--dark">
         <div className="container intro-grid">
           <div className="intro-copy reveal">
             <h2>Dental care shaped around you.</h2>
@@ -50,14 +50,12 @@ export default function HomePage() {
             <p>From preventive check-ups to restorative and cosmetic treatments, explore the dental services available at our practice.</p>
           </div>
           <div className="services-grid">
-            {services.map((service) => (
-              <ServiceCard key={service.title} title={service.title} summary={service.summary} image={service.image} alt={service.alt} />
-            ))}
+            {services.map((service) => <ServiceCard key={service.title} title={service.title} summary={service.summary} image={service.image} alt={service.alt} />)}
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--dark">
         <div className="container">
           <div className="split-feature reveal">
             <div className="split-feature__image">
@@ -78,21 +76,15 @@ export default function HomePage() {
             <div>
               <h2>Medical aid made clearer.</h2>
               <p>We work with a range of medical aid schemes. Routine procedures authorised in advance are not expected to attract shortfalls. Some less common treatments may have a minimal shortfall.</p>
-              <div style={{ marginTop: 24 }}>
-                <Link className="button button--white" href="/medical-aid">View medical aid information</Link>
-              </div>
+              <div className="aid-panel__action"><Link className="button button--white" href="/medical-aid">View medical aid information</Link></div>
             </div>
-            <ul className="aid-list">
-              {medicalAids.map((scheme) => <li key={scheme}>{scheme}</li>)}
-            </ul>
+            <ul className="aid-list">{medicalAids.map((scheme) => <li key={scheme}>{scheme}</li>)}</ul>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <BookingCTA title="Let's make time for your smile." copy="Appointments are recommended so we can give your visit the time and attention it deserves. For emergencies, contact the practice by WhatsApp." />
-        </div>
+      <section className="section section--dark">
+        <div className="container"><BookingCTA title="Let's make time for your smile." copy="Appointments are recommended so we can give your visit the time and attention it deserves. For emergencies, contact the practice by WhatsApp." /></div>
       </section>
     </>
   );

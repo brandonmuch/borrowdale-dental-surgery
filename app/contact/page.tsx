@@ -11,17 +11,16 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="container page-hero">
-        <div className="reveal">
+      <section className="page-hero-bleed">
+        <Image className="page-hero-bleed__image" src="/images/clinic-environment.jpeg" alt="Borrowdale Dental Surgery practice environment" fill priority sizes="100vw" />
+        <div className="page-hero-bleed__shade" />
+        <div className="container page-hero-bleed__content">
           <h1>We are here when you need us.</h1>
           <p>Visit us at Sam Levy's Village in Borrowdale. Appointments are recommended so we can give your visit the time and attention it deserves. For emergencies, contact the practice by WhatsApp.</p>
           <div className="hero-actions">
             <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">WhatsApp for appointments</a>
             <a className="button button--outline" href={practice.phoneHref}>Call the practice</a>
           </div>
-        </div>
-        <div className="page-hero__image reveal">
-          <Image src="/images/clinic-environment.jpeg" alt="Borrowdale Dental Surgery practice environment" fill priority sizes="(max-width: 820px) 100vw, 52vw" />
         </div>
       </section>
 
@@ -49,24 +48,19 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
-
           <div className="contact-card reveal">
             <h2>Trading hours</h2>
             <ul className="hours-list">
-              {openingHours.map((item) => (
-                <li key={item.day}><span>{item.day}</span><span>{item.hours}</span></li>
-              ))}
+              {openingHours.map((item) => <li key={item.day}><span>{item.day}</span><span>{item.hours}</span></li>)}
             </ul>
-            <p style={{ marginTop: 24 }}>Appointments are recommended, except in emergencies. Please contact the practice if you need assistance arranging a visit.</p>
-            <a className="button" style={{ marginTop: 8 }} href={practice.whatsappHref} target="_blank" rel="noreferrer">Message the practice</a>
+            <p className="contact-note">Appointments are recommended, except in emergencies. Please contact the practice if you need assistance arranging a visit.</p>
+            <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">Message the practice</a>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <BookingCTA title="Plan your visit to Borrowdale Dental Surgery." copy="Located at Sam Levy's Village, with coffee shops, restaurants and supermarkets nearby." />
-        </div>
+      <section className="section section--dark">
+        <div className="container"><BookingCTA title="Plan your visit to Borrowdale Dental Surgery." copy="Located at Sam Levy's Village, with coffee shops, restaurants and supermarkets nearby." /></div>
       </section>
     </>
   );

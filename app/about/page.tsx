@@ -11,18 +11,17 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="container page-hero">
-        <div className="reveal">
+      <section className="page-hero-bleed">
+        <Image className="page-hero-bleed__image" src="/images/about-practice.jpeg" alt="Dental clinicians collaborating on patient care" fill priority sizes="100vw" />
+        <div className="page-hero-bleed__shade" />
+        <div className="container page-hero-bleed__content">
           <h1>Good care starts with listening.</h1>
           <p>At Borrowdale Dental Surgery, we are committed to building lasting relationships with our patients. We take time to understand your needs, explain your options and make your care as comfortable as possible.</p>
           <Link className="button" href="/contact">Get in touch</Link>
         </div>
-        <div className="page-hero__image reveal">
-          <Image src="/images/about-practice.jpeg" alt="Dental clinicians collaborating on patient care" fill priority sizes="(max-width: 820px) 100vw, 52vw" />
-        </div>
       </section>
 
-      <section className="section section--blue">
+      <section className="section section--dark">
         <div className="container intro-grid">
           <div className="intro-copy reveal">
             <h2>Care that considers the whole visit.</h2>
@@ -35,7 +34,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--blue">
         <div className="container">
           <div className="section-heading reveal">
             <h2>Your comfort and safety come first.</h2>
@@ -58,10 +57,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--blue">
-        <div className="container">
-          <BookingCTA title="A practice that makes time for you." copy="Appointments are recommended, except in emergencies. Contact the team to arrange your visit." />
-        </div>
+      <section className="section section--dark">
+        <div className="container"><BookingCTA title="A practice that makes time for you." copy="Appointments are recommended, except in emergencies. Contact the team to arrange your visit." /></div>
       </section>
     </>
   );

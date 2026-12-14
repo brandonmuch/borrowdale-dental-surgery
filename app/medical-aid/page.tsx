@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { medicalAids, practice } from "@/components/content";
 import { BookingCTA } from "@/components/BookingCTA";
@@ -11,20 +12,22 @@ export const metadata: Metadata = {
 export default function MedicalAidPage() {
   return (
     <>
-      <section className="container page-hero">
-        <div className="reveal">
+      <section className="page-hero-bleed">
+        <Image className="page-hero-bleed__image" src="/images/orthodontics.jpeg" alt="Dental clinician discussing treatment with a patient" fill priority sizes="100vw" />
+        <div className="page-hero-bleed__shade" />
+        <div className="container page-hero-bleed__content">
           <h1>Medical aid information, made clearer.</h1>
           <p>We work with a range of medical aid schemes and can help you understand the authorisation process before your appointment.</p>
           <a className="button" href={practice.whatsappHref} target="_blank" rel="noreferrer">Ask a medical aid question</a>
-        </div>
-        <div className="notice-panel reveal">
-          <h2>Before your appointment</h2>
-          <p>For routine procedures authorised in advance, no shortfalls are expected. Coverage and authorisation can vary by scheme, plan and treatment.</p>
         </div>
       </section>
 
       <section className="section section--blue">
         <div className="container">
+          <div className="notice-panel reveal">
+            <h2>Before your appointment</h2>
+            <p>For routine procedures authorised in advance, no shortfalls are expected. Coverage and authorisation can vary by scheme, plan and treatment.</p>
+          </div>
           <div className="section-heading reveal">
             <h2>Accepted medical aid schemes.</h2>
             <p>The practice accepts most medical aid schemes, including the following.</p>
@@ -35,7 +38,7 @@ export default function MedicalAidPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--dark">
         <div className="container intro-grid">
           <div className="intro-copy reveal">
             <h2>Understanding possible shortfalls.</h2>
@@ -52,10 +55,8 @@ export default function MedicalAidPage() {
         </div>
       </section>
 
-      <section className="section section--blue">
-        <div className="container">
-          <BookingCTA title="Let's help you prepare for your visit." copy="Contact the practice with your medical aid enquiry or to arrange an appointment." />
-        </div>
+      <section className="section section--dark">
+        <div className="container"><BookingCTA title="Let's help you prepare for your visit." copy="Contact the practice with your medical aid enquiry or to arrange an appointment." /></div>
       </section>
     </>
   );

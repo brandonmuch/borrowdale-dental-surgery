@@ -1,8 +1,11 @@
 'use client';
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function RevealMotion() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion || !("IntersectionObserver" in window)) return;
@@ -16,15 +19,15 @@ export function RevealMotion() {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
 
-    document.querySelectorAll<HTMLElement>(".reveal").forEach((element, index) => {
-      element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 65}ms`);
+    document.querySelectorAll<HTMLElement>(".reveal:not(.is-visible)").forEach((element, index) => {
+      element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 55}ms`);
       observer.observe(element);
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }

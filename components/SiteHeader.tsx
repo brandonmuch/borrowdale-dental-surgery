@@ -1,8 +1,9 @@
 'use client';
 
+import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { practice } from "@/components/content";
 
 const links = [
@@ -16,99 +17,107 @@ const links = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = "hidden";
+    panelRef.current?.querySelector<HTMLElement>('button, a[href]')?.focus();
 
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !panelRef.current) return;
+      const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
-    window.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("keydown", handleKeyDown);
+      previousFocus?.focus();
     };
   }, [open]);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  useEffect(() => setOpen(false), [pathname]);
+
+  const closeMenu = () => setOpen(false);
 
   return (
-    <header className="header-shell">
-      <div className="header-bar">
-        <Link href="/" className="brand-lockup" aria-label="Borrowdale Dental Surgery home">
-          <span className="brand-lockup__name">Borrowdale</span>
-          <span className="brand-lockup__descriptor">Dental Surgery</span>
-        </Link>
-
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <a className="button header-booking" href={practice.whatsappHref} target="_blank" rel="noreferrer">
-          WhatsApp appointments
-        </a>
-
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="menu-toggle__lines" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-        </button>
-      </div>
+    <>
+      <header className="header-shell">
+        <div className="header-bar">
+          <Link href="/" className="brand-name" aria-label="Borrowdale Dental Surgery home" onClick={closeMenu}>
+            Borrowdale Dental Surgery
+          </Link>
+          <button
+            ref={toggleRef}
+            className="menu-toggle"
+            type="button"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="borrowdale-menu"
+            onClick={() => setOpen((current) => !current)}
+          >
+            <span>{open ? "Close" : "Menu"}</span>
+            <span className="menu-toggle-icon" aria-hidden="true"><i /><i /></span>
+          </button>
+        </div>
+      </header>
 
       {open && (
-        <div className="mobile-menu" id="mobile-navigation">
-          <div className="mobile-menu__top">
-            <Link href="/" className="brand-lockup brand-lockup--inverse" onClick={() => setOpen(false)}>
-              <span className="brand-lockup__name">Borrowdale</span>
-              <span className="brand-lockup__descriptor">Dental Surgery</span>
-            </Link>
-            <button className="mobile-menu__close" type="button" onClick={() => setOpen(false)} aria-label="Close menu">
-              <span aria-hidden="true">×</span>
-            </button>
-          </div>
-          <nav className="mobile-menu__links" aria-label="Mobile navigation">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={pathname === link.href ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <a className="mobile-menu__booking" href={practice.whatsappHref} target="_blank" rel="noreferrer">
-            WhatsApp for appointments and urgent enquiries
-          </a>
-          <div className="mobile-menu__contact">
-            <a href={practice.phoneHref}>{practice.phoneDisplay}</a>
-            <a href={`mailto:${practice.email}`}>{practice.email}</a>
-          </div>
+        <div className="menu-overlay" id="borrowdale-menu">
+          <button className="menu-backdrop" type="button" onClick={closeMenu} aria-label="Close navigation menu" />
+          <section ref={panelRef} className="menu-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+            <div className="menu-visual">
+              <Image src="/images/clinic-environment.jpeg" alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
+              <div className="menu-visual-shade" />
+              <div className="menu-visual-copy">
+                <h2>Care that puts you first.</h2>
+                <p>Borrowdale Dental Surgery</p>
+              </div>
+            </div>
+            <div className="menu-content">
+              <div className="menu-topline">
+                <span className="menu-panel-name">Borrowdale Dental Surgery</span>
+                <button className="menu-close" type="button" onClick={closeMenu} aria-label="Close menu">
+                  <span>Close</span><i aria-hidden="true" />
+                </button>
+              </div>
+              <nav className="menu-links" aria-label="Full navigation">
+                {links.map((link) => (
+                  <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} onClick={closeMenu}>
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+              <a className="menu-cta" href={practice.whatsappHref} target="_blank" rel="noreferrer" onClick={closeMenu}>
+                WhatsApp appointments
+              </a>
+              <div className="menu-contact">
+                <a href={practice.phoneHref}>{practice.phoneDisplay}</a>
+                <a href={`mailto:${practice.email}`}>{practice.email}</a>
+              </div>
+            </div>
+          </section>
         </div>
       )}
-    </header>
+    </>
   );
 }
