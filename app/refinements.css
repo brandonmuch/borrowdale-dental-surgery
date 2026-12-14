@@ -1,0 +1,782 @@
+/* Site refinements: image framing, navigation scale, spacing and original-site details. */
+
+/* Home cover: keep the original approved care photograph as a full-bleed image layer. */
+.home-hero--original {
+  position: relative;
+  min-height: clamp(470px, 54vw, 650px);
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0;
+}
+.home-hero--original::before {
+  display: none !important;
+  content: none !important;
+}
+.home-hero__background {
+  position: absolute !important;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+.home-hero__overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(24, 13, 31, .78) 0%, rgba(24, 13, 31, .48) 48%, rgba(24, 13, 31, .14) 100%),
+    linear-gradient(0deg, rgba(24, 13, 31, .34), transparent 42%);
+  pointer-events: none;
+}
+.home-hero--original .home-hero__layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: inherit;
+  align-items: center;
+  padding-block: clamp(74px, 9vw, 118px);
+}
+.home-hero--original .home-hero__copy {
+  display: flex;
+  width: min(100%, 840px);
+  min-height: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 0;
+}
+.home-hero__eyebrow {
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, .84) !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.home-hero--original .home-hero__copy h1 {
+  max-width: 850px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(46px, 6.4vw, 82px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.home-hero--original .home-hero__copy h2 {
+  display: block;
+  max-width: 730px;
+  margin: 24px 0 0;
+  color: #fff;
+  font-size: clamp(19px, 2.2vw, 27px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.home-hero--original .home-hero__copy p.home-hero__tagline {
+  position: static;
+  max-width: 570px;
+  margin: 17px 0 0;
+  color: rgba(255, 255, 255, .86);
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.7;
+}
+
+/* Slightly more presence for the primary wordmark, without changing the artwork. */
+.site-header__logo {
+  width: 222px;
+  flex: 0 0 auto;
+}
+.site-header__logo img {
+  width: 100%;
+  height: auto;
+}
+
+/* Create breathing room between supporting copy and its action. */
+.site-button {
+  margin-top: 17px;
+  line-height: 1.35;
+}
+.snapshot-section__top .site-button,
+.home-cta__layout .site-button,
+.site-header .site-button,
+.site-footer .site-button {
+  margin-top: 0;
+}
+.contact-form__submit,
+button.contact-form__submit.site-button {
+  margin-top: 16px;
+}
+.service-pair__content .service-card__link {
+  margin-top: auto;
+}
+
+/* Fill the original card image frames and keep portrait faces in the crop. */
+.pillar-card__image {
+  position: relative;
+  background: var(--sintha-pale);
+}
+.pillar-card__image img {
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+}
+.service-pair__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sintha-pale);
+}
+.service-pair__image img {
+  object-fit: contain;
+  object-position: center;
+  padding: 7px;
+  background: var(--sintha-pale);
+}
+.blog-card__image {
+  background: #f3ebf7;
+}
+.blog-card__image img {
+  object-fit: contain;
+  object-position: center;
+  padding: 5px;
+  background: #f3ebf7;
+}
+.intro-collage__large img {
+  object-position: center 25%;
+}
+.intro-collage__small img {
+  object-position: center 24%;
+}
+.contact-image__portrait img {
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* The original contact layout used this left column for its location map. */
+.contact-map {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 380px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(48, 19, 62, .12);
+  border-radius: 22px;
+  background: #f3ebf7;
+}
+.contact-map iframe {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 330px;
+  border: 0;
+}
+.contact-map__link {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 17px;
+  background: #f3ebf7;
+  color: #30133e;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.contact-map__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Restored feature image from the original About page. */
+.about-life-image {
+  padding: 14px 0 68px;
+  background: #fff;
+}
+.about-life-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  object-fit: contain;
+}
+
+/* Respect smaller viewports while keeping the logo readable. */
+@media (max-width: 900px) {
+  .site-header__logo {
+    width: 205px;
+  }
+}
+@media (max-width: 760px) {
+  .home-hero--original {
+    min-height: 520px;
+  }
+  .home-hero__background {
+    object-position: 54% 34%;
+  }
+  .home-hero__overlay {
+    background:
+      linear-gradient(90deg, rgba(24, 13, 31, .74), rgba(24, 13, 31, .28)),
+      linear-gradient(0deg, rgba(24, 13, 31, .34), transparent 50%);
+  }
+  .home-hero--original .home-hero__layout {
+    display: flex;
+    min-height: inherit;
+    align-items: center;
+    padding-block: 92px 74px;
+  }
+  .home-hero--original .home-hero__copy {
+    min-height: 0;
+    justify-content: center;
+    padding-top: 0;
+  }
+  .home-hero--original .home-hero__copy h1 {
+    font-size: clamp(42px, 10vw, 60px);
+    line-height: 1.03;
+  }
+  .home-hero--original .home-hero__copy h2 {
+    display: block;
+    margin-top: 20px;
+    font-size: clamp(18px, 4.5vw, 22px);
+  }
+  .home-hero--original .home-hero__copy p.home-hero__tagline {
+    position: static;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+  .site-header__logo {
+    width: clamp(168px, 42vw, 184px);
+  }
+  .contact-details-spacer {
+    display: block !important;
+    width: 100%;
+  }
+  .contact-map {
+    width: 100%;
+    min-height: 285px;
+  }
+  .contact-map iframe {
+    min-height: 238px;
+  }
+  .contact-info-card {
+    width: 100%;
+    margin-inline: 0;
+  }
+  .about-life-image {
+    padding: 8px 0 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__background,
+  .blog-card__image img,
+  .pillar-card__image img,
+  .service-pair__image img {
+    transition: none !important;
+  }
+}
+
+
+/* Shared scroll-linked parallax image layer used by full-width photo sections. */
+.parallax-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+.parallax-media__inner {
+  position: absolute;
+  inset: -13% 0;
+  width: 100%;
+  height: 126%;
+  will-change: transform;
+}
+.parallax-media__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hero keeps its strong focal framing as the image moves more slowly than scroll. */
+.home-hero__background {
+  position: absolute !important;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+.home-hero__background .parallax-media__image {
+  object-position: center 38%;
+}
+
+/* These sections used fixed CSS background photos. Render the same existing
+   assets as scroll-linked layers so parallax works consistently on desktop/mobile. */
+.who-section,
+.services-closing,
+.about-closing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #27212b;
+  background-image: none !important;
+}
+.who-section > .parallax-media,
+.services-closing > .parallax-media,
+.about-closing > .parallax-media {
+  z-index: 0;
+}
+.who-section::before,
+.services-closing::before,
+.about-closing::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  background: rgba(20, 12, 27, .52);
+  content: "";
+  pointer-events: none;
+}
+.who-section > .site-container,
+.services-closing > .site-container,
+.about-closing > .site-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Contact image band shares the same parallax crop without changing its height. */
+.contact-location-band > .parallax-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.contact-location-band__parallax .parallax-media__image {
+  object-position: center;
+}
+
+@media (max-width: 760px) {
+  .parallax-media__inner {
+    inset: -8% 0;
+    height: 116%;
+  }
+  .who-section::before,
+  .services-closing::before,
+  .about-closing::before {
+    background: rgba(20, 12, 27, .58);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-media__inner {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+
+/* Services page's photographic header, now driven by the shared scroll parallax. */
+.services-hero {
+  position: relative;
+  isolation: isolate;
+  background-color: #332b32;
+  background-image: none !important;
+}
+.services-hero > .services-hero__parallax {
+  z-index: 0;
+}
+.services-hero::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 13, 18, .70) 0%,
+    rgba(17, 13, 18, .28) 58%,
+    rgba(17, 13, 18, .06) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+.services-hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* The original About page's grandfather-and-grandson image remains full bleed. */
+.about-life-image {
+  position: relative;
+  height: clamp(300px, 45vw, 560px);
+  padding: 0 !important;
+  overflow: hidden;
+  isolation: isolate;
+  background: #332b32;
+}
+.about-life-image > .about-life-image__parallax {
+  z-index: 0;
+}
+.about-life-image__parallax .parallax-media__image {
+  object-position: center 48%;
+}
+
+@media (max-width: 760px) {
+  .about-life-image {
+    height: 340px;
+  }
+  .services-hero::before {
+    background: linear-gradient(
+      90deg,
+      rgba(17, 13, 18, .68) 0%,
+      rgba(17, 13, 18, .3) 100%
+    );
+  }
+}
+
+.about-life-image__parallax .parallax-media__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+/* The mobile menu control uses a simple, solid icon, never the global button gradient. */
+.site-header .site-menu-toggle,
+.site-header .site-menu-toggle:hover,
+.site-header .site-menu-toggle:active {
+  border: 1px solid rgba(48, 19, 63, 0.45) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--sintha-purple) !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+.site-header .site-menu-toggle__lines span {
+  background: var(--sintha-purple) !important;
+  background-image: none !important;
+}
+
+/* Original Sintha typography: medium display headings, regular Open Sans copy. */
+.home-hero--original .home-hero__copy h1 {
+  font-family: "Sintha DM Sans", var(--font-open-sans), Arial, sans-serif !important;
+  font-size: clamp(52px, 6.2vw, 82px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.home-hero--original .home-hero__copy h2 {
+  font-family: "Sintha DM Sans", var(--font-open-sans), Arial, sans-serif !important;
+  font-size: clamp(22px, 2.4vw, 29px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.pillar-card__copy h3,
+.service-pair__content h2,
+.team-card__copy h2,
+.affiliated-card h3 {
+  font-family: "Sintha DM Sans", var(--font-open-sans), Arial, sans-serif !important;
+  font-weight: 500;
+}
+.pillar-card__copy p,
+.service-pair__content p,
+.team-card__copy p,
+.affiliated-card p {
+  font-family: var(--font-open-sans), Arial, sans-serif;
+  font-weight: 400;
+}
+
+.pillars-section {
+  background: var(--sintha-lilac);
+}
+.pillars-section .pillar-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--sintha-white);
+}
+.pillars-section .pillar-card__image {
+  height: 190px;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+.pillars-section .pillar-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+.pillars-section .pillar-card__copy {
+  background: var(--sintha-white);
+  padding: 22px 22px 26px;
+}
+@media (max-width: 760px) {
+  .home-hero--original .home-hero__copy h1 {
+    font-size: clamp(42px, 9vw, 58px);
+    font-weight: 400;
+    line-height: 1.04;
+  }
+  .home-hero--original .home-hero__copy h2 {
+    font-size: clamp(18px, 4.5vw, 22px);
+    font-weight: 400;
+  }
+  .pillars-section .pillar-card__image {
+    height: 210px;
+  }
+}
+
+/* Service photography fills and clips to the same rounded frame at every breakpoint. */
+.service-pair__image {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 310px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: var(--sintha-pale);
+}
+.service-pair__image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center;
+  padding: 0 !important;
+  border-radius: inherit;
+  background: transparent !important;
+}
+@media (max-width: 760px) {
+  .service-pair__image {
+    min-height: 260px;
+    border-radius: 20px;
+  }
+}
+
+/* Keep a clear gap below the contact form before the following image band. */
+.contact-form-section {
+  padding-top: 52px;
+  padding-bottom: 84px;
+}
+
+/* A fixed-size, solid hamburger control avoids shifting between narrow screen widths. */
+.site-header .site-menu-toggle,
+.site-header .site-menu-toggle:hover,
+.site-header .site-menu-toggle:focus-visible,
+.site-header .site-menu-toggle:active {
+  box-sizing: border-box;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border: 1px solid rgba(48, 19, 63, 0.45) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--sintha-purple) !important;
+  filter: none !important;
+  transform: none !important;
+}
+.site-header .site-menu-toggle__lines {
+  display: flex;
+  width: 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.site-header .site-menu-toggle__lines span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--sintha-purple) !important;
+  background-image: none !important;
+}
+
+/* Brand-shaped social icons in the footer, sized consistently inside their circles. */
+.site-footer__social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.site-footer__social-links a {
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+.site-footer__social-links a svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+/* Give navigation labels one subtle step more weight without making them bold. */
+.site-nav a,
+.site-mobile-panel a {
+  font-weight: 500;
+}
+
+/* Breathing-inspired motion: deeper full-bleed parallax with enough image overscan. */
+.parallax-media__inner {
+  inset: -18% 0;
+  height: 136%;
+  transform-origin: center center;
+}
+.parallax-media__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: sintha-photo-breath 9s ease-in-out infinite;
+}
+@keyframes sintha-photo-breath {
+  0%, 100% { opacity: 0.975; }
+  50% { opacity: 1; }
+}
+
+/* Soft, staggered scroll reveals for key content across every page. */
+.breathing-motion-ready .breath-reveal {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translate3d(0, 18px, 0) scale(0.994);
+  transition:
+    opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--breath-delay, 0ms);
+}
+.breathing-motion-ready .breath-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Photos respond gently to pointer hover without turning cards into gimmicks. */
+@media (hover: hover) and (pointer: fine) {
+  .pillar-card__image img,
+  .service-pair__image img,
+  .blog-card__image img,
+  .intro-collage img {
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pillar-card:hover .pillar-card__image img,
+  .service-pair:hover .service-pair__image img,
+  .blog-card:hover .blog-card__image img {
+    transform: scale(1.025);
+  }
+}
+
+/* Instagram and Facebook marks sit directly on the footer, with no icon circles. */
+.site-footer__social-links a,
+.site-footer__social-links a:hover,
+.site-footer__social-links a:focus-visible {
+  display: inline-flex;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--sintha-lilac);
+}
+.site-footer__social-links a svg {
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-media__inner {
+    transform: none !important;
+  }
+  .parallax-media__image {
+    animation: none !important;
+  }
+  .breathing-motion-ready .breath-reveal,
+  .breathing-motion-ready .breath-reveal.is-visible {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Blog listing thumbnails fill their frames. Keep the RSV infographic uncropped
+   so its instructional labels remain readable. */
+.blog-page .blog-card__image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--sintha-pale);
+}
+.blog-page .blog-card__image > img.blog-card__thumbnail {
+  position: absolute !important;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  padding: 0 !important;
+  object-position: center;
+  background: transparent !important;
+  object-fit: cover !important;
+}
+@media (max-width: 560px) {
+  .blog-page .blog-card__image {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+
+/* Static lilac-tinted hero surface: retain the brand colour without animated pattern motion. */
+.sintha-hero__surface {
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(191, 168, 204, .18) 0%, rgba(191, 168, 204, .08) 34%, transparent 68%),
+    #281032;
+}
+
+
+/* Larger mobile wordmark without increasing the existing navigation height. */
+@media (max-width: 760px) {
+  .site-header__inner {
+    min-height: 62px;
+  }
+
+  .site-header__logo {
+    width: clamp(190px, 49vw, 220px);
+  }
+
+  .site-header__logo img {
+    max-height: 34px;
+    object-fit: contain;
+  }
+}
