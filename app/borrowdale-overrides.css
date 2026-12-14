@@ -1690,3 +1690,18 @@ main { min-width: 0; }
   .menu-content { padding-right: 20px; padding-left: 20px; }
 }
 
+
+
+/* Remove decorative keylines across the site. Keyboard focus indicators remain visible. */
+*,
+*::before,
+*::after {
+  border: 0 !important;
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--borrowdale-blue-mid) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #FFFFFF !important;
+}
+
