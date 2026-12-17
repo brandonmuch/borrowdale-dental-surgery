@@ -2592,3 +2592,41 @@ main { min-width: 0; }
   background: var(--borrowdale-blue-deep) !important;
   color: #FFFFFF !important;
 }
+
+
+/* Use the supplied Borrowdale Dental Surgery logo in the header and footer. */
+.site-logo {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+.site-logo--header {
+  width: 180px !important;
+  max-width: 100% !important;
+  max-height: 50px !important;
+}
+.site-logo--footer {
+  width: 210px !important;
+  max-width: 100% !important;
+  max-height: 59px !important;
+}
+.brand-name {
+  max-width: 210px !important;
+}
+.footer-name {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+@media (max-width: 800px) {
+  .site-logo--header {
+    width: 158px !important;
+    max-height: 44px !important;
+  }
+}
+@media (max-width: 480px) {
+  .site-logo--header {
+    width: 145px !important;
+    max-height: 41px !important;
+  }
+}
