@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { practice } from '@/components/content';
 
 type EnquiryType = 'Appointment enquiry' | 'Treatment or service question' | 'Medical aid question' | 'General enquiry';
