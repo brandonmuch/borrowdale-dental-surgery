@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   alternates: { canonical: './' },
   robots: { index: true, follow: true },
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
+    icon: '/images/favicon.ico',
+    shortcut: '/images/favicon.ico',
   },
   openGraph: {
     title: 'Borrowdale Dental Surgery',
