@@ -155,7 +155,7 @@ export default function HomePage() {
         <div className="site-container">
           <div className="snapshot-section__top home-services__heading">
             <h2>Explore our treatments</h2>
-            <Link className="site-button site-button--outline" href="/services">
+            <Link className="site-button home-services__all-link" href="/services">
               View all services
             </Link>
           </div>
