@@ -2,62 +2,65 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
-import { practice } from '@/components/content';
+import { openingHours, medicalAids, practice } from '@/components/content';
 
 const HOME_SERVICES = [
   {
-    title: 'Restorative dentistry',
-    description: 'Fillings, dentures, crowns and bridges to help restore comfort and function.',
+    title: 'General dentistry',
+    description: 'Oral examinations, X-rays, fillings, cleaning, root canal treatment and extractions.',
     image: '/images/restorative-dentistry.jpeg',
-    alt: 'Restorative dental care in a clinical setting',
+    alt: 'General and restorative dental care',
   },
   {
     title: 'Orthodontics',
-    description: 'Teeth alignment options and treatment planning.',
+    description: 'Assessment and treatment to improve teeth alignment and bite.',
     image: '/images/orthodontics.jpeg',
-    alt: 'Orthodontic consultation between a dentist and patient',
+    alt: 'Orthodontic consultation and teeth alignment',
   },
   {
-    title: 'Oral surgery',
-    description: 'Extractions, wisdom tooth removal and root canal treatment.',
-    image: '/images/oral-surgery.jpeg',
-    alt: 'Dental professional preparing for an oral procedure',
+    title: 'Dental implants',
+    description: 'Tooth replacement options for one or more missing teeth.',
+    image: '/images/cosmetic-dentistry.jpeg',
+    alt: 'Dental implant consultation',
   },
   {
-    title: 'Implants and cosmetic dentistry',
-    description: 'Implant options, whitening and cosmetic treatments discussed around your needs.',
+    title: 'Cosmetic dentistry',
+    description: 'Whitening, veneers, bonding, crowns and professional cleaning.',
     image: '/images/cosmetic-dentistry.jpeg',
     alt: 'Cosmetic dental consultation using a tooth shade guide',
   },
   {
-    title: 'Preventive care',
-    description: 'Routine check-ups, fluoride treatments, scale and polish.',
+    title: 'Paediatric dentistry',
+    description: 'Dental care and oral health guidance for children.',
     image: '/images/preventive-care.jpeg',
-    alt: 'Dentist carrying out a routine dental examination',
+    alt: 'Preventive dental care in a clinical setting',
   },
 ];
-
 
 const FAQS = [
   {
     question: 'Where is Borrowdale Dental Surgery?',
-    answer: 'We are at Shop NB3 VOP 1-2, Sam Levy’s Village, Borrowdale, Harare, Zimbabwe.',
+    answer: practice.address,
   },
   {
     question: 'Do I need to book before visiting?',
-    answer: 'Appointments are recommended. Contact the practice by WhatsApp or telephone so the team can advise on availability.',
+    answer: 'Appointments are recommended except in emergencies. Contact the practice to check availability and arrange a visit.',
   },
   {
     question: 'Which medical aid schemes do you work with?',
-    answer: 'The practice works with MSH International, CIMAS, Alliance, Bonvie, Cellmed, Generation, FLIMAS and FML. Please confirm your benefits and any authorisation requirements with your scheme.',
+    answer: `The practice lists ${medicalAids.join(', ')} among the schemes it accepts. Cover and authorisation requirements depend on your scheme and plan, so please confirm your benefits before treatment.`,
   },
   {
     question: 'Will I have a medical aid shortfall?',
-    answer: 'For routine procedures authorised in advance, no shortfalls are expected. Less common treatments, including orthodontics, dentures, crowns and bridges, may have a minimal shortfall. Cover depends on your scheme and plan.',
+    answer: 'The practice advises that shortfalls may apply to some treatments, including orthodontics, dentures, crowns, bridges and root canal treatment. Tooth whitening is not covered by medical aid. Confirm the cost and authorisation requirements with the practice and your scheme before treatment.',
+  },
+  {
+    question: 'What are your opening hours?',
+    answer: openingHours.map((item) => `${item.day}: ${item.hours}`).join('; '),
   },
   {
     question: 'What sterilisation standards do you follow?',
-    answer: 'The practice follows FDI universal sterilisation standards as part of its patient-safety approach.',
+    answer: 'The practice states that it follows universal precautions recommended by the FDI and uses autoclave steam sterilisation.',
   },
 ];
 
@@ -77,10 +80,10 @@ export default function HomePage() {
         <div className="site-container home-hero__layout">
           <div className="home-hero__copy">
             <h1>
-              <BlurText text="Thoughtful Dental Care. Close to Home." delay={95} />
+              <BlurText text="Compassionate & Personalised Dental Care" delay={95} />
             </h1>
             <h2>
-              <BlurText text="Dental care for healthier, more confident smiles." delay={45} direction="bottom" />
+              <BlurText text="Because we value your smile." delay={45} direction="bottom" />
             </h2>
           </div>
         </div>
@@ -89,19 +92,18 @@ export default function HomePage() {
       <section className="home-intro">
         <div className="site-container home-intro__layout">
           <div className="home-intro__copy">
-            <h2>At Borrowdale Dental Surgery, good care begins with a clear conversation.</h2>
+            <h2>Personalised family dental care, with time to listen.</h2>
             <p>
-              Every patient arrives with different needs, concerns and questions. We take time to
-              listen, explain treatment options and help you make informed decisions about your
-              dental care.
+              Borrowdale Dental Surgery provides a range of general and specialised dental
+              treatments for individuals and families. The clinical team aims to understand
+              each patient’s needs, answer questions and explain treatment options clearly.
             </p>
             <p>
-              From routine check-ups to restorative, orthodontic and cosmetic treatment, our aim
-              is to make each visit feel considered, professional and clear from the first
-              conversation.
+              The practice accepts a range of medical aid schemes and recommends confirming
+              benefits and any required authorisation before treatment.
             </p>
             <Link className="site-button" href="/about">
-              Who we are
+              About the practice
             </Link>
           </div>
 
@@ -144,17 +146,15 @@ export default function HomePage() {
         />
         <div className="site-container who-section__layout">
           <div className="who-section__copy">
-            <h2>Comfort, clarity and patient safety at every step.</h2>
+            <h2>Because we value your smile.</h2>
           </div>
         </div>
       </section>
 
-
-
       <section className="home-services">
         <div className="site-container">
           <div className="snapshot-section__top home-services__heading">
-            <h2>Our dental services</h2>
+            <h2>Explore our treatments</h2>
             <Link className="site-button site-button--outline" href="/services">
               View all services
             </Link>
