@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
-import { medicalAids, practice } from '@/components/content';
+import { practice } from '@/components/content';
 
 export const metadata = {
   title: 'About the Practice',
@@ -86,10 +86,13 @@ export default function AboutPage() {
               around their individual needs.
             </p>
             <p>
-              The practice lists {medicalAids.join(', ')} among the medical aid schemes
-              it accepts. Benefits, authorisation requirements and possible shortfalls
-              vary by scheme, plan and treatment.
+              The practice works with a number of medical aid schemes. Benefits,
+              authorisation requirements and any shortfalls depend on your scheme,
+              plan and treatment. Please contact the practice to confirm your cover.
             </p>
+            <a className="about-intro-section__medical-aid-link" href="/medical-aid">
+              View medical aid information
+            </a>
             <a className="site-button" href={practice.whatsappHref} target="_blank" rel="noreferrer">
               Contact the practice
             </a>
