@@ -23,14 +23,14 @@ export const openingHours = [
 ];
 
 export const medicalAids = [
-  "MSH International",
-  "CIMAS",
-  "Alliance",
-  "Bonvie",
-  "Cellmed",
-  "Generation",
-  "FLIMAS",
-  "FML"
+  { name: "MSH International", logo: "/images/Medical Aid/logo_MSH-2.svg" },
+  { name: "CIMAS", logo: "/images/Medical Aid/CIMAS_LOGO_VECTOR_001.webp" },
+  { name: "Alliance", logo: "/images/Medical Aid/Alliance Medical Aid.png" },
+  { name: "Bonvie", logo: "/images/Medical Aid/logoBonvie.png" },
+  { name: "Cellmed", logo: "/images/Medical Aid/cellmed-logo.webp" },
+  { name: "Generation", logo: "/images/Medical Aid/GH-Logo-1.png" },
+  { name: "FLIMAS", logo: "/images/Medical Aid/cropped-FLIMAS_logo-no-bg-1-120x84.png" },
+  { name: "FML", logo: "/images/Medical Aid/FML logo.png" }
 ];
 
 export const services = [
