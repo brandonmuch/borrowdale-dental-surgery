@@ -1745,3 +1745,107 @@ main { min-width: 0; }
     display: none !important;
   }
 }
+
+
+/* Desktop reading measure and typography audit.
+   Keep prose comfortably readable without forcing manual line breaks. */
+@media (min-width: 801px) {
+  .home-intro__copy,
+  .about-intro-section__copy,
+  .philosophy-section__layout,
+  .faq-list,
+  .contact-form {
+    min-width: 0;
+  }
+
+  .home-intro__copy h2,
+  .about-intro-section__copy h2,
+  .team-card__copy h2,
+  .affiliated-section__heading h2,
+  .philosophy-section h2,
+  .service-pair__content h2,
+  .contact-form h2 {
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  .home-intro__copy p,
+  .about-intro-section__copy p,
+  .faq-list details p,
+  .team-card__copy p,
+  .affiliated-card p,
+  .philosophy-section p,
+  .service-pair__content p,
+  .contact-info-card p,
+  .contact-details-grid address,
+  .contact-form > p {
+    max-width: 65ch;
+    font-size: 16px;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .home-intro__copy p {
+    max-width: 65ch;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .about-intro-section__layout {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: clamp(34px, 5vw, 64px);
+  }
+
+  .about-intro-section__copy {
+    width: 100%;
+    max-width: 65ch;
+  }
+
+  .team-card__copy p,
+  .affiliated-card p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .home-service p {
+    max-width: 65ch;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .service-pair__content {
+    padding: clamp(28px, 3.2vw, 42px);
+  }
+
+  .service-pair__content p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .philosophy-section__layout {
+    width: min(100%, 65ch);
+    margin-inline: auto;
+  }
+
+  .faq-list details p {
+    max-width: 65ch;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .home-hero--original .home-hero__copy h1,
+  .about-hero h1,
+  .services-hero h1,
+  .contact-hero h1 {
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  .home-hero--original .home-hero__copy h2,
+  .about-hero p,
+  .services-hero p,
+  .contact-hero p {
+    max-width: 65ch;
+    text-wrap: pretty;
+  }
+}
