@@ -79,10 +79,10 @@ export default function MedicalAidPage() {
       </section>
 
       <section className="team-section medical-aid-schemes">
-        <div className="site-container site-container--wide">
-          <div className="affiliated-section__heading">
+        <div className="site-container site-container--wide medical-aid-schemes__layout">
+          <div className="medical-aid-schemes__heading">
             <h2>Medical aid schemes</h2>
-            <p>The practice lists the following schemes among those it accepts.</p>
+            <p>The practice lists the following schemes among those it accepts. Your cover and authorisation requirements depend on your individual plan.</p>
           </div>
           <div className="team-grid">
             {medicalAids.map((scheme) => (
