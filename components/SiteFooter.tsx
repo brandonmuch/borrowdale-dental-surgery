@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { openingHours, practice } from "@/components/content";
 
@@ -15,7 +16,15 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-container footer-main">
         <div className="footer-brand">
-          <Link href="/" className="footer-name">Borrowdale Dental Surgery</Link>
+          <Link href="/" className="footer-name" aria-label="Borrowdale Dental Surgery home">
+            <Image
+              src="/images/borrowdale-white-text-300x84.png"
+              alt="Borrowdale Dental Surgery"
+              width={210}
+              height={59}
+              className="site-logo site-logo--footer"
+            />
+          </Link>
           <p>Personalised family dental care in the heart of Borrowdale.</p>
           <a className="footer-booking" href={practice.whatsappHref} target="_blank" rel="noreferrer">Make an appointment</a>
         </div>
