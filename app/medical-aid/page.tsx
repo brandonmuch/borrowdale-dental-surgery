@@ -86,10 +86,17 @@ export default function MedicalAidPage() {
           </div>
           <div className="team-grid">
             {medicalAids.map((scheme) => (
-              <article className="team-card medical-aid-scheme" key={scheme}>
-                <div className="team-card__copy">
-                  <h2>{scheme}</h2>
+              <article className="team-card medical-aid-scheme" key={scheme.name}>
+                <div className="medical-aid-scheme__logo">
+                  <Image
+                    src={scheme.logo}
+                    alt={`${scheme.name} medical aid logo`}
+                    width={240}
+                    height={100}
+                    sizes="(max-width: 560px) 70vw, (max-width: 800px) 35vw, 22vw"
+                  />
                 </div>
+                <span className="medical-aid-scheme__name">{scheme.name}</span>
               </article>
             ))}
           </div>
