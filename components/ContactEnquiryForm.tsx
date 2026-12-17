@@ -101,7 +101,6 @@ export function ContactEnquiryForm() {
   if (messageReady) {
     return (
       <div className="contact-form contact-typeform contact-typeform--complete" aria-live="polite">
-        <span className="contact-typeform__eyebrow">Enquiry prepared</span>
         <h2>Your message is ready.</h2>
         <p>
           WhatsApp should have opened with your enquiry addressed to Borrowdale Dental Surgery.
@@ -120,7 +119,6 @@ export function ContactEnquiryForm() {
   return (
     <form className="contact-form contact-typeform" onSubmit={submitEnquiry} noValidate>
       <div className="contact-typeform__topline">
-        <span className="contact-typeform__eyebrow">Contact the practice</span>
         <span className="contact-typeform__step">0{step + 1} / 04</span>
       </div>
 
