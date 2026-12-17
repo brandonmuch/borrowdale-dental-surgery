@@ -5,7 +5,7 @@ import { openingHours, practice } from '@/components/content';
 
 export const metadata = {
   title: 'Contact and Appointments',
-  description: 'Contact Borrowdale Dental Surgery at Sam Levy’s Village in Borrowdale, Harare.',
+  description: 'Contact Borrowdale Dental Surgery at Samy Levy Village in Borrowdale, Harare.',
 };
 
 export default function ContactPage() {
@@ -22,7 +22,7 @@ export default function ContactPage() {
         <div className="contact-hero__shade" aria-hidden="true" />
         <div className="site-container contact-hero__inner">
           <h1><BlurText text="Contact the practice" delay={70} /></h1>
-          <p>Find us at Sam Levy’s Village in Borrowdale, Harare.</p>
+          <p>Find Borrowdale Dental Surgery at Samy Levy Village in Borrowdale, Harare.</p>
         </div>
       </section>
 
@@ -30,8 +30,8 @@ export default function ContactPage() {
         <div className="site-container contact-details-grid">
           <div className="contact-map">
             <iframe
-              title="Map to Borrowdale Dental Surgery at Sam Levy’s Village"
-              src="https://maps.google.com/maps?q=Sam%20Levy's%20Village%20Borrowdale%20Harare%20Zimbabwe&output=embed"
+              title="Map to Borrowdale Dental Surgery at Samy Levy Village"
+              src="https://maps.google.com/maps?q=Samy%20Levy%20Village%20Food%20Lovers%20Market%20Borrowdale%20Harare%20Zimbabwe&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
@@ -42,7 +42,7 @@ export default function ContactPage() {
               target="_blank"
               rel="noreferrer"
             >
-              View Sam Levy's Village map
+              View Samy Levy Village map
             </a>
           </div>
 
@@ -57,12 +57,24 @@ export default function ContactPage() {
               <strong>Telephone</strong>
               <br />
               <a href={practice.phoneHref}>{practice.phoneDisplay}</a>
+              {practice.additionalPhones.map((phone) => (
+                <span className="contact-info-card__line" key={phone.href}>
+                  <a href={phone.href}>{phone.display}</a>
+                </span>
+              ))}
             </p>
             <p>
-              <strong>WhatsApp</strong>
+              <strong>WhatsApp appointments</strong>
               <br />
               <a href={practice.whatsappHref} target="_blank" rel="noreferrer">
                 {practice.whatsappDisplay}
+              </a>
+            </p>
+            <p>
+              <strong>Emergency dental care</strong>
+              <br />
+              <a href={practice.emergencyWhatsappHref} target="_blank" rel="noreferrer">
+                {practice.emergencyWhatsappDisplay} (WhatsApp)
               </a>
             </p>
             <p>
