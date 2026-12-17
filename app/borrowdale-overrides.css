@@ -1737,3 +1737,11 @@ main { min-width: 0; }
   box-shadow: 0 0 0 2px #FFFFFF !important;
 }
 
+
+
+/* The horizontal desktop navigation replaces the separate full-menu toggle. Keep the toggle for mobile only. */
+@media (min-width: 801px) {
+  .header-bar > .menu-toggle {
+    display: none !important;
+  }
+}
