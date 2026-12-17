@@ -66,7 +66,14 @@ export function SiteHeader() {
       <header className="header-shell">
         <div className="header-bar">
           <Link href="/" className="brand-name" aria-label="Borrowdale Dental Surgery home" onClick={closeMenu}>
-            Borrowdale Dental Surgery
+            <Image
+              src="/images/borrowdale-white-text-300x84.png"
+              alt="Borrowdale Dental Surgery"
+              width={180}
+              height={50}
+              priority
+              className="site-logo site-logo--header"
+            />
           </Link>
 
           <nav className="desktop-nav" aria-label="Main navigation">
