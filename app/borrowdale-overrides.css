@@ -2565,3 +2565,30 @@ main { min-width: 0; }
     max-height: 88px !important;
   }
 }
+
+
+/* Keep the home treatment section's services link clearly visible. */
+.home-services__heading > a.home-services__all-link {
+  display: inline-flex !important;
+  min-height: 50px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--borrowdale-blue) !important;
+  border-radius: 999px !important;
+  background: var(--borrowdale-blue) !important;
+  padding: 0 24px !important;
+  color: #FFFFFF !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: none !important;
+}
+
+.home-services__heading > a.home-services__all-link:hover {
+  border-color: var(--borrowdale-blue-deep) !important;
+  background: var(--borrowdale-blue-deep) !important;
+  color: #FFFFFF !important;
+}
