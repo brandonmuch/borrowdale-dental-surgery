@@ -88,7 +88,7 @@ export function ContactEnquiryForm() {
 
     const number = practice.whatsappHref.match(/wa\.me\/(\d+)/)?.[1];
     if (!number) {
-      setError('The WhatsApp contact link is not available. Please email the practice directly.');
+      setError('The WhatsApp contact link is not available. Please email us directly.');
       return;
     }
 
@@ -103,8 +103,8 @@ export function ContactEnquiryForm() {
       <div className="contact-form contact-typeform contact-typeform--complete" aria-live="polite">
         <h2>Your message is ready.</h2>
         <p>
-          WhatsApp should have opened with your enquiry addressed to Borrowdale Dental Surgery.
-          Please review the message and press Send in WhatsApp to deliver it to the practice.
+          WhatsApp should have opened with your enquiry to us.
+          Please review the message and press Send in WhatsApp to send it to our team.
         </p>
         <a className="site-button contact-typeform__next" href={whatsappUrl} target="_blank" rel="noreferrer">
           Open WhatsApp again
@@ -170,7 +170,7 @@ export function ContactEnquiryForm() {
         {step === 1 && (
           <div className="contact-typeform__question">
             <span className="contact-typeform__number">02</span>
-            <h2>Where can the practice reach you?</h2>
+            <h2>Where can we reach you?</h2>
             <p>We’ll include this email address with your enquiry.</p>
             <label className="contact-typeform__single-field">
               <span>Email address *</span>
@@ -218,7 +218,7 @@ export function ContactEnquiryForm() {
           <div className="contact-typeform__question">
             <span className="contact-typeform__number">04</span>
             <h2>Tell us a little more.</h2>
-            <p>Share a brief message and the team can guide you on the next step.</p>
+            <p>Share a brief message and our team will guide you on the next step.</p>
             <label className="contact-typeform__single-field">
               <span>Your message</span>
               <textarea
@@ -256,7 +256,7 @@ export function ContactEnquiryForm() {
         )}
       </div>
       <p className="contact-typeform__footnote">
-        Your enquiry opens in WhatsApp for you to review and send to the practice.
+        Your enquiry will open in WhatsApp for you to review and send to us.
       </p>
     </form>
   );
