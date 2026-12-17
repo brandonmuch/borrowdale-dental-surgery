@@ -2508,3 +2508,60 @@ main { min-width: 0; }
   .medical-aid-scheme__logo { min-height: 68px; }
   .medical-aid-scheme__logo img { max-height: 68px; max-width: min(100%, 190px); }
 }
+
+
+/* Make medical aid logos genuinely legible, not miniature card decorations. */
+.medical-aid-scheme {
+  min-height: 184px !important;
+  padding: 22px 20px !important;
+  gap: 10px !important;
+}
+
+.medical-aid-scheme__logo {
+  min-height: 112px !important;
+  width: 100%;
+}
+
+.medical-aid-scheme__logo img {
+  width: 100% !important;
+  max-width: 280px !important;
+  max-height: 108px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.medical-aid-scheme__name {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+
+@media (max-width: 800px) {
+  .medical-aid-scheme {
+    min-height: 166px !important;
+    padding: 18px 14px !important;
+  }
+
+  .medical-aid-scheme__logo {
+    min-height: 100px !important;
+  }
+
+  .medical-aid-scheme__logo img {
+    max-width: 240px !important;
+    max-height: 96px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .medical-aid-scheme {
+    min-height: 154px !important;
+  }
+
+  .medical-aid-scheme__logo {
+    min-height: 92px !important;
+  }
+
+  .medical-aid-scheme__logo img {
+    max-width: 260px !important;
+    max-height: 88px !important;
+  }
+}
