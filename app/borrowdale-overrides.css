@@ -1823,8 +1823,13 @@ main { min-width: 0; }
   }
 
   .philosophy-section__layout {
-    width: min(100%, 65ch);
+    width: 100%;
+    max-width: 1200px;
     margin-inline: auto;
+  }
+
+  .philosophy-section__layout p {
+    max-width: 65ch;
   }
 
   .faq-list details p {
@@ -1847,5 +1852,37 @@ main { min-width: 0; }
   .contact-hero p {
     max-width: 65ch;
     text-wrap: pretty;
+  }
+}
+
+
+/* Supporting text and contact details follow the same readable desktop measure. */
+@media (min-width: 801px) {
+  .team-section__heading {
+    max-width: 65ch;
+    margin: 0 auto 38px;
+  }
+
+  .team-section__heading h2 {
+    max-width: 18ch;
+    margin-bottom: 12px;
+    color: var(--borrowdale-blue-deep);
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .team-section__heading p,
+  .blog-invite p,
+  .footer-brand p {
+    max-width: 65ch;
+    font-size: 15px;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .contact-info-card__line {
+    display: block;
+    margin-top: 4px;
   }
 }
