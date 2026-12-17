@@ -2664,3 +2664,47 @@ main { min-width: 0; }
   }
 }
 
+/* Give the Typeform its own blue panel so its white copy has proper contrast. */
+.contact-form-section .contact-typeform {
+  background: var(--borrowdale-blue-deep) !important;
+  border-radius: var(--borrowdale-editorial-radius) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 22px 56px -36px rgba(11,39,61,.42);
+}
+
+.contact-form-section .contact-typeform__step,
+.contact-form-section .contact-typeform__number,
+.contact-form-section .contact-typeform__question h2,
+.contact-form-section .contact-typeform__legend-title,
+.contact-form-section .contact-typeform__question > p,
+.contact-form-section .contact-typeform__field-row label,
+.contact-form-section .contact-typeform__single-field,
+.contact-form-section .contact-typeform__footnote,
+.contact-form-section .contact-typeform__note,
+.contact-form-section .contact-typeform--complete h2,
+.contact-form-section .contact-typeform--complete > p {
+  color: #FFFFFF !important;
+}
+
+.contact-form-section .contact-typeform__progress {
+  background: rgba(255,255,255,.24) !important;
+}
+
+.contact-form-section .contact-typeform__progress span {
+  background: var(--borrowdale-sky) !important;
+}
+
+.contact-form-section .contact-typeform__error {
+  color: #FFD5D5 !important;
+}
+
+.contact-form-section .contact-typeform__choice-list label {
+  background: #FFFFFF !important;
+  color: var(--borrowdale-blue-deep) !important;
+}
+
+.contact-form-section .contact-typeform__choice-list label:hover,
+.contact-form-section .contact-typeform__choice-list label.is-selected {
+  background: var(--borrowdale-sky-light) !important;
+}
+
