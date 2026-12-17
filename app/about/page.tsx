@@ -1,45 +1,51 @@
+import Image from 'next/image';
 import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
+import { medicalAids, practice } from '@/components/content';
 
-const PRACTITIONERS = [
+export const metadata = {
+  title: 'About the Practice',
+  description: 'Learn about the personalised family dental care, clinical team and patient-safety approach at Borrowdale Dental Surgery in Sam Levy’s Village, Harare.',
+};
+
+const PRACTICE_TEAM = [
   {
-    name: 'Wezi Nyimba',
-    qualifications: ['BSc Physiotherapy (UCT)', 'MSc Physiotherapy Candidate (Wits)'],
-    specialties: 'Respiratory, Paediatrics, ICU Rehab, Geriatrics',
-    biography: [
-      'Meet Wezi, a powerhouse of calm in the chaos of coughs, wheezes, and tricky recoveries. With over 8 years of experience, she brings expert care to both little lungs and older chests, specialising in complex respiratory conditions like RSV, pneumonia, and asthma.',
-      'From tiny tots in paediatric ICU to frail seniors needing a gentler touch, Wezi is all about restoring breath, mobility, and quality of life. Her secret? A holistic, heart-centred approach that treats the person, not just the condition.',
-    ],
+    name: 'Dr Farayi Shakespeare Moyana',
+    role: 'Dentist with a special interest in orthodontics',
+    description: 'Alongside orthodontics, the practice website lists his general dentistry work as including implants, crowns and bridges, root canal treatment, extractions, scaling and polishing, fillings and dentures.',
   },
   {
-    name: 'Posheletso Kekana',
-    qualifications: ['BSc Physiotherapy (UP)', 'MSc Physiotherapy Candidate (Wits)'],
-    specialties: 'Trauma and Critical Care, Post Trauma Rehab, Paediatrics',
-    biography: [
-      'A passionate physio and movement motivator! With a degree from the University of Pretoria and 8 years of hands-on experience in trauma and critical care, for both little ones and grown-ups, Posheletso brings calm, confidence, and care to every session. She is all about personalised treatment plans that get people moving better and feeling stronger.',
-      'Now, she is expanding her focus into musculoskeletal rehab, home-based care, and preventative treatments, helping people live their best lives, right where they are. She also possesses advanced skills in dry needling and kinesiology taping.',
-    ],
+    name: 'Dr Nyasha Mukaronda',
+    role: 'Dental therapist',
+    description: '',
+  },
+  {
+    name: 'Irene Kuda',
+    role: 'Dental therapist',
+    description: '',
+  },
+  {
+    name: 'Prince',
+    role: 'Dental therapist',
+    description: '',
   },
 ];
 
-const AFFILIATED_PROFESSIONALS = [
+const CARE_AREAS = [
   {
-    name: 'Dr Lebogang Moja',
-    role: 'Specialist Physician',
-    location: 'Life Fourways Hospital, Suite D44',
-    phone: '011 875 1950',
+    name: 'General and preventive dentistry',
+    role: 'Examinations, dental X-rays, cleaning and fillings',
+    location: 'The practice also lists root canal treatment, dentures and routine or surgical extractions.',
   },
   {
-    name: 'Dr Itumeleng Mogolane',
-    role: 'Specialist Physician',
-    location: 'Life Fourways Hospital, Suite C27',
-    phone: '011 875 1620',
+    name: 'Restorative and prosthodontic care',
+    role: 'Crowns, bridges, dentures and implants',
+    location: 'Treatment options can be discussed with the clinical team.',
   },
   {
-    name: 'Dr Sam Kyei',
-    role: 'Specialist Paediatrician',
-    location: 'The Children’s Therapy Centre',
-    phone: '067 379 1469',
+    name: 'Specialised and cosmetic dentistry',
+    role: 'Orthodontics, endodontics, veneers and bonding',
+    location: 'The practice also lists paediatric dentistry and oral and maxillofacial surgery.',
   },
 ];
 
@@ -47,30 +53,63 @@ export default function AboutPage() {
   return (
     <div className="about-page">
       <section className="about-hero">
+        <ParallaxImage
+          className="about-hero__background"
+          src="/images/about-practice.jpeg"
+          alt=""
+          strength={84}
+          objectPosition="center 42%"
+        />
+        <div className="about-hero__shade" aria-hidden="true" />
         <div className="site-container about-hero__inner">
-          <h1><BlurText text="About Us" delay={70} /></h1>
-          <p>Meet our team of expert physiotherapists</p>
+          <h1><BlurText text="About Borrowdale Dental Surgery" delay={70} /></h1>
+          <p>Personalised family dental care, guided by patient needs and clear conversations.</p>
+        </div>
+      </section>
+
+      <section className="about-intro-section">
+        <div className="site-container about-intro-section__layout">
+          <div className="about-intro-section__image">
+            <Image
+              src="/images/practice-team.jpeg"
+              alt="Dental team at Borrowdale Dental Surgery"
+              fill
+              sizes="(max-width: 760px) 90vw, 45vw"
+            />
+          </div>
+          <div className="about-intro-section__copy">
+            <h2>Because we value your smile.</h2>
+            <p>
+              Borrowdale Dental Surgery provides personalised family dental care at
+              Samy Levy Village in Borrowdale. The practice aims to give patients time
+              to ask questions, understand treatment options and receive care shaped
+              around their individual needs.
+            </p>
+            <p>
+              The practice lists {medicalAids.join(', ')} among the medical aid schemes
+              it accepts. Benefits, authorisation requirements and possible shortfalls
+              vary by scheme, plan and treatment.
+            </p>
+            <a className="site-button" href={practice.whatsappHref} target="_blank" rel="noreferrer">
+              Contact the practice
+            </a>
+          </div>
         </div>
       </section>
 
       <section className="team-section">
         <div className="site-container site-container--wide">
+          <div className="team-section__heading">
+            <h2>Meet the clinical team</h2>
+            <p>The practice website identifies the following members of its dental team.</p>
+          </div>
           <div className="team-grid">
-            {PRACTITIONERS.map((practitioner) => (
-              <article className="team-card" key={practitioner.name}>
+            {PRACTICE_TEAM.map((member) => (
+              <article className="team-card" key={member.name}>
                 <div className="team-card__copy">
-                  <h2>{practitioner.name}</h2>
-                  <div className="team-card__qualifications">
-                    {practitioner.qualifications.map((qualification) => (
-                      <div key={qualification}>{qualification}</div>
-                    ))}
-                  </div>
-                  <p className="team-card__specialties">
-                    <strong>Specialties:</strong> {practitioner.specialties}
-                  </p>
-                  {practitioner.biography.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
+                  <h2>{member.name}</h2>
+                  <p className="team-card__specialties">{member.role}</p>
+                  {member.description ? <p>{member.description}</p> : null}
                 </div>
               </article>
             ))}
@@ -81,16 +120,16 @@ export default function AboutPage() {
       <section className="affiliated-section">
         <div className="site-container affiliated-section__layout">
           <div className="affiliated-section__heading">
-            <h2>Affiliated Professionals</h2>
+            <h2>Care across your dental needs</h2>
           </div>
           <div className="affiliated-grid">
-            {AFFILIATED_PROFESSIONALS.map((professional) => (
-              <article className="affiliated-card" key={professional.name}>
-                <h3>{professional.name}</h3>
-                <p>{professional.role}</p>
-                <p>{professional.location}</p>
-                <a href={`tel:${professional.phone.replaceAll(' ', '')}`}>
-                  {professional.phone}
+            {CARE_AREAS.map((area) => (
+              <article className="affiliated-card" key={area.name}>
+                <h3>{area.name}</h3>
+                <p>{area.role}</p>
+                <p>{area.location}</p>
+                <a href={practice.whatsappHref} target="_blank" rel="noreferrer">
+                  Ask the practice
                 </a>
               </article>
             ))}
@@ -100,13 +139,12 @@ export default function AboutPage() {
 
       <section className="philosophy-section">
         <div className="site-container philosophy-section__layout">
-          <h2>Our team philosophy</h2>
+          <h2>Patient safety is part of good care.</h2>
           <p>
-            We believe in meeting each patient where they are, physically, emotionally, and
-            functionally. Breathing is not just a mechanical act; it’s deeply connected to how we
-            move, feel, and heal. Our approach is holistic, hands-on, and person-centred, with a
-            strong emphasis on early intervention, education, and empowering patients to take an
-            active role in their recovery.
+            The practice states that it follows universal precautions recommended by
+            the FDI and uses autoclave steam sterilisation. Its approach also emphasises
+            individualised care, listening to patients and explaining treatment rather
+            than rushing appointments.
           </p>
         </div>
       </section>
@@ -114,13 +152,13 @@ export default function AboutPage() {
       <section className="about-closing">
         <ParallaxImage
           className="about-closing__parallax"
-          src="/images/224639_9602ead77c6b4ca6b5ac0f2959fb6635~mv2.jpeg"
+          src="/images/clinic-environment.jpeg"
           alt=""
-          strength={82}
+          strength={78}
           objectPosition="center 45%"
         />
         <div className="site-container">
-          <h2>Compassion in every breath, care in every movement.</h2>
+          <h2>Because we value your smile.</h2>
         </div>
       </section>
     </div>

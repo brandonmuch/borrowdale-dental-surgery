@@ -1,54 +1,50 @@
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
 import './globals.css';
 import './original-site.css';
 import './original-site-structure.css';
 import './refinements.css';
-import { Nav } from '@/components/layout/Nav';
-import { Footer } from '@/components/layout/Footer';
+import './borrowdale-overrides.css';
+import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
 import { BreathingMotion } from '@/components/ui/BreathingMotion';
-
-const openSans = localFont({
-  src: [
-    { path: './fonts/OpenSans-Light.ttf', weight: '300', style: 'normal' },
-    { path: './fonts/OpenSans-Regular.ttf', weight: '400', style: 'normal' },
-    { path: './fonts/OpenSans-Medium.ttf', weight: '500', style: 'normal' },
-    { path: './fonts/OpenSans-SemiBold.ttf', weight: '600', style: 'normal' },
-    { path: './fonts/OpenSans-Bold.ttf', weight: '700', style: 'normal' },
-  ],
-  variable: '--font-open-sans',
-});
 
 export const metadata: Metadata = {
   title: {
-    default: 'Sintha Physiotherapy | Wezi Nyimba Physiotherapists Inc.',
-    template: '%s | Sintha Physiotherapy',
+    default: 'Borrowdale Dental Surgery | Dental Care in Harare',
+    template: '%s | Borrowdale Dental Surgery',
   },
   description:
-    'Specialised physiotherapy for children and adults in Fourways, Johannesburg. Personalised rehabilitation and respiratory care.',
-  metadataBase: new URL('https://www.sinthaphysiotherapy.co.za'),
+    'Dental care at Sam Levy’s Village in Borrowdale, Harare. Explore services, medical aid information and appointment details.',
+  metadataBase: new URL('https://borrowdale-dental-surgery.brandonmuchenje01.workers.dev'),
   alternates: { canonical: './' },
   robots: { index: true, follow: true },
   icons: {
-    icon: '/favicon.png',
-    shortcut: '/favicon.png',
-    apple: '/favicon.png',
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+  },
+  openGraph: {
+    title: 'Borrowdale Dental Surgery',
+    description: 'Dental care at Sam Levy’s Village in Borrowdale, Harare.',
+    url: 'https://borrowdale-dental-surgery.brandonmuchenje01.workers.dev',
+    siteName: 'Borrowdale Dental Surgery',
+    locale: 'en_ZW',
+    type: 'website',
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={openSans.variable}>
+    <html lang="en">
       <body className="antialiased">
         <BreathingMotion />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <Nav />
+        <SiteHeader />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
-        <Footer />
+        <SiteFooter />
       </body>
     </html>
   );

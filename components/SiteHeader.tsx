@@ -14,7 +14,7 @@ const links = [
   { label: "Contact", href: "/contact" }
 ];
 
-const desktopLinks = links.filter((link) => link.href !== "/");
+const desktopLinks = links;
 
 export function SiteHeader() {
   const pathname = usePathname();
