@@ -25,7 +25,7 @@ export default function MedicalAidPage() {
         <div className="site-container home-hero__layout">
           <div className="home-hero__copy">
             <h1><BlurText text="Understand your cover before treatment." delay={70} /></h1>
-            <h2>Clear medical aid information to help you prepare for your visit.</h2>
+            <h2>Medical aid information for your visit.</h2>
           </div>
         </div>
       </section>
@@ -33,19 +33,19 @@ export default function MedicalAidPage() {
       <section className="home-intro">
         <div className="site-container home-intro__layout">
           <div className="home-intro__copy">
-            <h2>Clarity before your appointment.</h2>
+            <h2>Check your benefits and authorisation first.</h2>
             <p>
-              The practice works with a range of medical aid schemes. Having your membership
-              details and any required authorisation ready can help the team guide you before
-              your visit.
+              The practice lists a number of medical aid schemes it works with. Cover
+              depends on your provider, plan, available benefits and the treatment being
+              provided. Some plans may require referrals or prior authorisation.
             </p>
             <p>
-              Coverage depends on your scheme, plan rules, available benefits and the treatment
-              being provided. We recommend confirming your benefits and any authorisation
-              requirements with your medical aid provider before treatment.
+              Contact your medical aid provider and the practice before treatment to
+              confirm what is covered, whether authorisation is needed and whether a
+              shortfall may apply.
             </p>
             <a className="site-button" href={practice.whatsappHref} target="_blank" rel="noreferrer">
-              Ask a medical aid question
+              Ask about medical aid
             </a>
           </div>
 
@@ -82,7 +82,7 @@ export default function MedicalAidPage() {
         <div className="site-container site-container--wide">
           <div className="affiliated-section__heading">
             <h2>Medical aid schemes</h2>
-            <p>The practice works with the following schemes.</p>
+            <p>The practice lists the following schemes among those it accepts.</p>
           </div>
           <div className="team-grid">
             {medicalAids.map((scheme) => (
@@ -100,14 +100,10 @@ export default function MedicalAidPage() {
         <div className="site-container philosophy-section__layout">
           <h2>Some treatments may have a shortfall.</h2>
           <p>
-            For routine procedures authorised in advance, no shortfalls are expected. Less common
-            treatments, including orthodontics, dentures, crowns and bridges, may have a minimal
-            shortfall. This depends on your scheme, plan rules, available benefits and the
-            treatment being provided.
-          </p>
-          <p>
-            Before treatment, confirm your available benefits and any authorisation requirements
-            directly with your medical aid scheme.
+            The practice advises that shortfalls may apply to dentures, crowns, bridges,
+            orthodontics and root canal treatment. Tooth whitening is not covered by
+            medical aid. Coverage varies by scheme and plan, so confirm the expected
+            contribution and any authorisation requirements before booking treatment.
           </p>
         </div>
       </section>
@@ -116,7 +112,7 @@ export default function MedicalAidPage() {
         <div className="site-container blog-invite__layout">
           <div>
             <h2>Need help preparing for your visit?</h2>
-            <p>Have your scheme and membership details ready when you contact the practice.</p>
+            <p>Have your scheme name and membership details ready when you contact the practice.</p>
           </div>
           <Link className="site-button" href="/contact">
             Contact the practice
