@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
 import { openingHours, practice } from '@/components/content';
+import { ContactEnquiryForm } from '@/components/ContactEnquiryForm';
 
 export const metadata = {
   title: 'Contact and Appointments',
@@ -94,53 +95,7 @@ export default function ContactPage() {
 
       <section className="contact-form-section">
         <div className="site-container contact-form-grid">
-          <form
-            className="contact-form"
-            action={'mailto:' + practice.email}
-            method="post"
-            encType="text/plain"
-          >
-            <h2><BlurText text="Contact us" delay={65} /></h2>
-            <div className="contact-form__fields">
-              <label>
-                <span>First name *</span>
-                <input
-                  type="text"
-                  name="First name"
-                  placeholder="First name"
-                  autoComplete="given-name"
-                  required
-                />
-              </label>
-              <label>
-                <span>Last name *</span>
-                <input
-                  type="text"
-                  name="Last name"
-                  placeholder="Last name"
-                  autoComplete="family-name"
-                  required
-                />
-              </label>
-              <label className="contact-form__label--full">
-                <span>Email *</span>
-                <input
-                  type="email"
-                  name="Email"
-                  placeholder="Email"
-                  autoComplete="email"
-                  required
-                />
-              </label>
-              <label className="contact-form__label--full">
-                <span>Message *</span>
-                <textarea name="Message" placeholder="Message" rows={5} required />
-              </label>
-            </div>
-            <button className="site-button contact-form__submit" type="submit">
-              Submit
-            </button>
-          </form>
+          <ContactEnquiryForm />
 
           <div className="contact-image">
             <div className="contact-image__portrait">
