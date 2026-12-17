@@ -22,8 +22,8 @@ export default function ContactPage() {
         />
         <div className="contact-hero__shade" aria-hidden="true" />
         <div className="site-container contact-hero__inner">
-          <h1><BlurText text="Contact the practice" delay={70} /></h1>
-          <p>Find Borrowdale Dental Surgery at Samy Levy Village in Borrowdale, Harare.</p>
+          <h1><BlurText text="Contact us" delay={70} /></h1>
+          <p>Find us at Samy Levy Village in Borrowdale, Harare.</p>
         </div>
       </section>
 
@@ -48,7 +48,7 @@ export default function ContactPage() {
           </div>
 
           <div className="contact-info-card">
-            <h2><BlurText text="Borrowdale Dental Surgery" delay={65} /></h2>
+            <h2><BlurText text="Visit us" delay={65} /></h2>
             <p>
               <strong>Address</strong>
               <br />
