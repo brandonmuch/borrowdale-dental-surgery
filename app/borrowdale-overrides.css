@@ -2402,3 +2402,66 @@ main { min-width: 0; }
     transition: none;
   }
 }
+
+
+/* Contact form contrast and button shape refinement. */
+.contact-form-section .contact-typeform {
+  color: #FFFFFF;
+}
+
+.contact-form-section .contact-typeform__step,
+.contact-form-section .contact-typeform__number,
+.contact-form-section .contact-typeform__question h2,
+.contact-form-section .contact-typeform__legend-title,
+.contact-form-section .contact-typeform__question > p,
+.contact-form-section .contact-typeform__field-row label,
+.contact-form-section .contact-typeform__single-field,
+.contact-form-section .contact-typeform__footnote,
+.contact-form-section .contact-typeform__note,
+.contact-form-section .contact-typeform--complete h2,
+.contact-form-section .contact-typeform--complete > p {
+  color: #FFFFFF !important;
+}
+
+.contact-form-section .contact-typeform__note a {
+  color: #FFFFFF !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-form-section .contact-typeform__next,
+.contact-form-section .contact-typeform--complete .contact-typeform__next,
+.contact-form-section .contact-typeform__back {
+  min-height: 50px;
+  border-radius: 999px !important;
+}
+
+.contact-form-section .contact-typeform__next {
+  border: 1px solid #FFFFFF !important;
+  background: #FFFFFF !important;
+  color: var(--borrowdale-blue-deep) !important;
+  padding-inline: 24px;
+}
+
+.contact-form-section .contact-typeform__back {
+  border: 1px solid rgba(255,255,255,.72) !important;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  padding-inline: 22px;
+}
+
+.contact-form-section .contact-typeform__next:hover {
+  background: var(--borrowdale-sky-light) !important;
+  border-color: var(--borrowdale-sky-light) !important;
+}
+
+.contact-form-section .contact-typeform__choice-list label {
+  color: var(--borrowdale-blue-deep) !important;
+}
+
+@media (max-width: 560px) {
+  .contact-form-section .contact-typeform__next,
+  .contact-form-section .contact-typeform__back {
+    padding-inline: 19px;
+  }
+}
