@@ -1886,3 +1886,9 @@ main { min-width: 0; }
     margin-top: 4px;
   }
 }
+
+
+/* White title text on the blue section heading panel. */
+.affiliated-section__heading h2 {
+  color: #FFFFFF !important;
+}
