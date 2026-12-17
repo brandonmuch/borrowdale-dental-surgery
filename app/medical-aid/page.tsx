@@ -96,7 +96,6 @@ export default function MedicalAidPage() {
                     sizes="(max-width: 560px) 70vw, (max-width: 800px) 35vw, 22vw"
                   />
                 </div>
-                <span className="medical-aid-scheme__name">{scheme.name}</span>
               </article>
             ))}
           </div>
