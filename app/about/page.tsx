@@ -1,49 +1,51 @@
 import Image from 'next/image';
 import { BlurText } from '@/components/ui/BlurText';
 import { ParallaxImage } from '@/components/ui/ParallaxImage';
-import { practice } from '@/components/content';
+import { medicalAids, practice } from '@/components/content';
 
 export const metadata = {
   title: 'About the Practice',
-  description: 'Learn about the patient-centred approach at Borrowdale Dental Surgery in Sam Levy’s Village, Harare.',
+  description: 'Learn about the personalised family dental care, clinical team and patient-safety approach at Borrowdale Dental Surgery in Sam Levy’s Village, Harare.',
 };
 
-const PRACTICE_PRINCIPLES = [
+const PRACTICE_TEAM = [
   {
-    name: 'Patient-centred care',
-    qualifications: ['Listen carefully', 'Understand your concerns'],
-    specialties: 'A considered approach to every visit',
-    biography: [
-      'Every patient arrives with a different set of needs. We take time to understand what is concerning you and make space for your questions before discussing the care options available.',
-      'We want you to feel comfortable, heard and informed throughout your dental visit.',
-    ],
+    name: 'Dr Farayi Shakespeare Moyana',
+    role: 'Dentist with a special interest in orthodontics',
+    description: 'Alongside orthodontics, the practice website lists his general dentistry work as including implants, crowns and bridges, root canal treatment, extractions, scaling and polishing, fillings and dentures.',
   },
   {
-    name: 'Clear treatment conversations',
-    qualifications: ['Explain available options', 'Discuss what comes next'],
-    specialties: 'Care built around clarity and confidence',
-    biography: [
-      'A good treatment experience includes more than the procedure itself. We explain what is recommended, why it may be needed and what the next steps involve.',
-      'Our aim is to help you make informed decisions about your oral health, without feeling rushed or uncertain.',
-    ],
+    name: 'Dr Nyasha Mukaronda',
+    role: 'Dental therapist',
+    description: '',
+  },
+  {
+    name: 'Irene Kuda',
+    role: 'Dental therapist',
+    description: '',
+  },
+  {
+    name: 'Prince',
+    role: 'Dental therapist',
+    description: '',
   },
 ];
 
 const CARE_AREAS = [
   {
-    name: 'Restorative dentistry',
-    role: 'Fillings, dentures, crowns and bridges',
-    location: 'Treatment options discussed around your needs.',
+    name: 'General and preventive dentistry',
+    role: 'Examinations, dental X-rays, cleaning and fillings',
+    location: 'The practice also lists root canal treatment, dentures and routine or surgical extractions.',
   },
   {
-    name: 'Orthodontics and oral surgery',
-    role: 'Teeth alignment, extractions and wisdom teeth',
-    location: 'Your clinician can explain the recommended approach.',
+    name: 'Restorative and prosthodontic care',
+    role: 'Crowns, bridges, dentures and implants',
+    location: 'Treatment options can be discussed with the clinical team.',
   },
   {
-    name: 'Preventive and cosmetic care',
-    role: 'Check-ups, scale and polish, fluoride and whitening',
-    location: 'Options to support everyday oral health and confidence.',
+    name: 'Specialised and cosmetic dentistry',
+    role: 'Orthodontics, endodontics, veneers and bonding',
+    location: 'The practice also lists paediatric dentistry and oral and maxillofacial surgery.',
   },
 ];
 
@@ -61,7 +63,7 @@ export default function AboutPage() {
         <div className="about-hero__shade" aria-hidden="true" />
         <div className="site-container about-hero__inner">
           <h1><BlurText text="About Borrowdale Dental Surgery" delay={70} /></h1>
-          <p>Dental care shaped around listening, clear conversations and patient safety.</p>
+          <p>Personalised family dental care, guided by patient needs and clear conversations.</p>
         </div>
       </section>
 
@@ -76,14 +78,17 @@ export default function AboutPage() {
             />
           </div>
           <div className="about-intro-section__copy">
-            <h2>Good dental care starts with being heard.</h2>
+            <h2>Because we value your smile.</h2>
             <p>
-              We make room for your questions, explain the care options available and help you
-              understand what each next step involves.
+              Borrowdale Dental Surgery provides personalised family dental care at
+              Samy Levy Village in Borrowdale. The practice aims to give patients time
+              to ask questions, understand treatment options and receive care shaped
+              around their individual needs.
             </p>
             <p>
-              Whether you are visiting for a routine check-up or discussing a more involved
-              treatment plan, our focus is on care that feels considered and clear.
+              The practice lists {medicalAids.join(', ')} among the medical aid schemes
+              it accepts. Benefits, authorisation requirements and possible shortfalls
+              vary by scheme, plan and treatment.
             </p>
             <a className="site-button" href={practice.whatsappHref} target="_blank" rel="noreferrer">
               Contact the practice
@@ -94,22 +99,17 @@ export default function AboutPage() {
 
       <section className="team-section">
         <div className="site-container site-container--wide">
+          <div className="team-section__heading">
+            <h2>Meet the clinical team</h2>
+            <p>The practice website identifies the following members of its dental team.</p>
+          </div>
           <div className="team-grid">
-            {PRACTICE_PRINCIPLES.map((principle) => (
-              <article className="team-card" key={principle.name}>
+            {PRACTICE_TEAM.map((member) => (
+              <article className="team-card" key={member.name}>
                 <div className="team-card__copy">
-                  <h2>{principle.name}</h2>
-                  <div className="team-card__qualifications">
-                    {principle.qualifications.map((qualification) => (
-                      <div key={qualification}>{qualification}</div>
-                    ))}
-                  </div>
-                  <p className="team-card__specialties">
-                    <strong>Our approach:</strong> {principle.specialties}
-                  </p>
-                  {principle.biography.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
+                  <h2>{member.name}</h2>
+                  <p className="team-card__specialties">{member.role}</p>
+                  {member.description ? <p>{member.description}</p> : null}
                 </div>
               </article>
             ))}
@@ -141,10 +141,10 @@ export default function AboutPage() {
         <div className="site-container philosophy-section__layout">
           <h2>Patient safety is part of good care.</h2>
           <p>
-            We prioritise a professional clinical environment and follow FDI universal
-            sterilisation standards. We also believe patients should understand their options,
-            feel comfortable asking questions and know what to expect before making decisions
-            about treatment.
+            The practice states that it follows universal precautions recommended by
+            the FDI and uses autoclave steam sterilisation. Its approach also emphasises
+            individualised care, listening to patients and explaining treatment rather
+            than rushing appointments.
           </p>
         </div>
       </section>
@@ -158,7 +158,7 @@ export default function AboutPage() {
           objectPosition="center 45%"
         />
         <div className="site-container">
-          <h2>Feel informed. Feel comfortable. Know what comes next.</h2>
+          <h2>Because we value your smile.</h2>
         </div>
       </section>
     </div>
