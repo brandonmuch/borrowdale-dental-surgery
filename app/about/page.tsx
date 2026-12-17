@@ -90,7 +90,7 @@ export default function AboutPage() {
               authorisation requirements and any shortfalls depend on your scheme,
               plan and treatment. Please contact the practice to confirm your cover.
             </p>
-            <a className="about-intro-section__medical-aid-link" href="/medical-aid">
+            <a className="site-button site-button--outline" href="/medical-aid">
               View medical aid information
             </a>
             <a className="site-button" href={practice.whatsappHref} target="_blank" rel="noreferrer">
