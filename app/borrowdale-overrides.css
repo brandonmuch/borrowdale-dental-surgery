@@ -2630,3 +2630,37 @@ main { min-width: 0; }
     max-height: 41px !important;
   }
 }
+
+/* Inner-page hero content stacks vertically on mobile.
+   The desktop offset on the About and Services subtitles is removed so
+   headings and supporting copy never collide on narrow screens. */
+@media (max-width: 760px) {
+  .about-hero__inner,
+  .services-hero__inner,
+  .contact-hero__inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  .about-hero h1,
+  .services-hero h1,
+  .contact-hero h1 {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-wrap: balance;
+  }
+
+  .about-hero p,
+  .services-hero p,
+  .contact-hero p {
+    width: 100% !important;
+    max-width: 38ch !important;
+    margin: 18px 0 0 !important;
+    align-self: flex-start !important;
+    text-wrap: pretty;
+  }
+}
+
